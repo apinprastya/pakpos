@@ -92,11 +92,11 @@ func TestEndToEndExportPostman(t *testing.T) {
 	}
 
 	// The exported collection imports again as a copy.
-	res, err := imp.ImportPostman(filepath.Join(dir, "shop.json"), ImportOptions{})
+	res, err := imp.Import(filepath.Join(dir, "shop.json"), ImportOptions{})
 	if err != nil || res.Kind != postman.KindCollection || res.Name != "Shop" || res.Requests != 1 || res.Secrets != 0 {
 		t.Fatalf("re-import = %+v, %v", res, err)
 	}
-	env2, err := imp.ImportPostman(filepath.Join(dir, "dev.json"), ImportOptions{})
+	env2, err := imp.Import(filepath.Join(dir, "dev.json"), ImportOptions{})
 	if err != nil || env2.Kind != postman.KindEnvironment || env2.Secrets != 1 || env2.SecretValues {
 		t.Fatalf("env re-import = %+v, %v", env2, err)
 	}

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { FileUp, FolderOpen, FolderPlus, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { usePostmanImportStore } from "@/stores/postmanImport";
+import { useImportStore } from "@/stores/importDialog";
 import { useTreeStore } from "@/stores/tree";
 import { useWorkspaceStore } from "@/stores/workspace";
 import { CollectionTree } from "./CollectionTree";
@@ -93,13 +93,13 @@ function WorkspaceCollections({ workspaceId }: { workspaceId: string }) {
               <Button
                 variant="ghost"
                 size="icon-sm"
-                aria-label="Import from Postman"
-                onClick={() => usePostmanImportStore.getState().openDialog()}
+                aria-label="Import from Postman or OpenAPI"
+                onClick={() => useImportStore.getState().openDialog()}
               >
                 <FileUp />
               </Button>
             </TooltipTrigger>
-            <TooltipContent>Import from Postman</TooltipContent>
+            <TooltipContent>Import from Postman or OpenAPI</TooltipContent>
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
@@ -154,8 +154,8 @@ function WorkspaceCollections({ workspaceId }: { workspaceId: string }) {
             <Button size="sm" onClick={() => void store().createCollection()}>
               <FolderPlus /> Create collection
             </Button>
-            <Button size="sm" variant="outline" onClick={() => usePostmanImportStore.getState().openDialog()}>
-              <FileUp /> Import from Postman
+            <Button size="sm" variant="outline" onClick={() => useImportStore.getState().openDialog()}>
+              <FileUp /> Import from Postman or OpenAPI
             </Button>
           </EmptyState>
         ) : shown.length === 0 ? (

@@ -595,17 +595,17 @@ export const api = {
   async pickDataFile(): Promise<string> {
     return RunnerService.PickDataFile();
   },
-  /** Asks for an exported Postman file; "" when cancelled. */
-  async pickPostmanFile(): Promise<string> {
-    return ImportService.PickPostmanFile();
+  /** Asks for a Postman export or an OpenAPI definition; "" when cancelled. */
+  async pickImportFile(): Promise<string> {
+    return ImportService.PickFile();
   },
-  /** Reads a Postman export and says what importing it adds. Rejects with a sentence for the user. */
-  async previewPostman(path: string, opts: ImportOptions): Promise<ImportSummary> {
-    return normalizeImportSummary(await ImportService.PreviewPostman(path, opts));
+  /** Reads a Postman export or an OpenAPI definition and says what importing it adds. Rejects with a sentence for the user. */
+  async previewImport(path: string, opts: ImportOptions): Promise<ImportSummary> {
+    return normalizeImportSummary(await ImportService.Preview(path, opts));
   },
-  /** Imports a Postman export into the open workspace. Rejects with a sentence for the user. */
-  async importPostman(path: string, opts: ImportOptions): Promise<ImportResult> {
-    return normalizeImportResult(await ImportService.ImportPostman(path, opts));
+  /** Imports a Postman export or an OpenAPI definition into the open workspace. Rejects with a sentence for the user. */
+  async importFile(path: string, opts: ImportOptions): Promise<ImportResult> {
+    return normalizeImportResult(await ImportService.Import(path, opts));
   },
   /** Asks where to save and writes the collection as a Postman collection (v2.1). Rejects with a sentence for the user. */
   async exportCollection(id: string): Promise<ExportResult> {

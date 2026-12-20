@@ -17,7 +17,7 @@ import type { SecretsStatus, WorkspaceInfo } from "@/lib/model";
 import { modKeyLabel } from "@/lib/platform";
 import { collectionIdOf, destinations } from "@/lib/tree";
 import { useCodeDialogsStore } from "@/stores/codeDialogs";
-import { usePostmanImportStore } from "@/stores/postmanImport";
+import { useImportStore } from "@/stores/importDialog";
 import { useOAuth2Store } from "@/stores/oauth2";
 import { useCookiesStore } from "@/stores/cookies";
 import { useEnvironmentsStore } from "@/stores/environments";
@@ -388,7 +388,15 @@ export const ACTIONS: PaletteAction[] = [
     keywords: ["collection", "environment", "globals", "export", "json"],
     group: "Workspace",
     enabled: (ctx) => !!ctx.workspace,
-    run: () => usePostmanImportStore.getState().openDialog(),
+    run: () => useImportStore.getState().openDialog(),
+  },
+  {
+    id: "import-openapi",
+    label: "Import OpenAPI or Swagger definition…",
+    keywords: ["collection", "spec", "swagger", "yaml", "json", "api"],
+    group: "Workspace",
+    enabled: (ctx) => !!ctx.workspace,
+    run: () => useImportStore.getState().openDialog(),
   },
   {
     id: "export-collection-postman",

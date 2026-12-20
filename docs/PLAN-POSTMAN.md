@@ -27,7 +27,7 @@ files; nothing stays linked to Postman.
 
 | Topic | Decision |
 |---|---|
-| Where | `internal/core/postman` (pure: bytes in, model out, warnings) and `internal/importer` (writes through `fsstore` and the pipeline session). `ImportService` is thin: `PickPostmanFile`, `PreviewPostman(path, opts)`, `ImportPostman(path, opts)`. |
+| Where | `internal/core/postman` (pure: bytes in, model out, warnings) and `internal/importer` (writes through `fsstore` and the pipeline session). `ImportService` is thin: `PickFile`, `Preview(path, opts)`, `Import(path, opts)` (renamed when OpenAPI import shared them; the format is detected, see PLAN-OPENAPI.md). |
 | Reading | Tolerant decoding: every field Postman writes in more than one shape (request as string or object, URL as string or object, headers as list or `Name: value` text, auth params as v2.1 lists or v2.0 objects, script `exec` as list or string, host/path as string or list, variable values of any JSON type) goes through a type that accepts all of them. One odd field never fails the file. Files over 64 MB are refused. |
 | Detection | `info` + `item` → collection (refused when the schema isn't v2.x); `requests` + `order` → v1 (refused with how to re-export); `collections` + `environments` → data dump (refused); `values` → environment, or globals when `_postman_variable_scope` is `globals`. |
 | What it makes | A collection import adds a new collection (same name as in Postman, even if one with that name exists); an environment import adds a new environment; a globals import merges into the globals (same key: replaced in place, imported value wins; new keys appended; the preview lists the replaced keys). |
@@ -59,6 +59,6 @@ Collections, environments and the globals export as Postman files (collection v2
 - [x] `core/postman`: schema decoding, conversion, warnings (tests with v2.1/v2.0/environment/globals fixtures in `testdata/`)
 - [x] `importer`: write, rollback, globals merge, summary
 - [x] `ImportService` and e2e (`service/e2e_import_test.go`: import a collection and an environment, send an imported request with inherited auth, a secret from the environment, path and query params, and a test script)
-- [x] Frontend: `features/import/ImportPostmanDialog.tsx` (lazy chunk), `features/import/actions.ts`, `lib/importModel.ts`, `stores/postmanImport.ts`, Collections header button, empty state button, palette action
+- [x] Frontend: `features/import/ImportPostmanDialog.tsx` (lazy chunk; now `ImportDialog.tsx`), `features/import/actions.ts`, `lib/importModel.ts`, `stores/postmanImport.ts`, Collections header button, empty state button, palette action
 - [x] Export: `core/postman` export (golden files `testdata/export-*.json`, `go test ./internal/core/postman -update`; round trips through `Parse`), `internal/exporter`, `ExportService` + e2e (`service/e2e_export_test.go`), frontend (`features/import/exportActions.ts`, menus, palette)
 - [ ] Smoke test with real exports (see [SMOKE-TEST.md](./SMOKE-TEST.md) "Postman import")

@@ -1,0 +1,1012 @@
+{
+  "Kind": "collection",
+  "Name": "Swagger Petstore (v1.0.7)",
+  "Source": "openapi",
+  "Version": "Swagger 2.0",
+  "Servers": 2,
+  "Environments": null,
+  "Collection": {
+    "Auth": {
+      "type": "none",
+      "username": "",
+      "password": "",
+      "token": "",
+      "prefix": "",
+      "apiKey": "",
+      "apiValue": "",
+      "apiIn": ""
+    },
+    "Headers": [],
+    "Variables": [
+      {
+        "key": "baseUrl",
+        "value": "https://petstore.swagger.io/v2",
+        "enabled": true,
+        "secret": false
+      },
+      {
+        "key": "petstore_authClientId",
+        "value": "",
+        "enabled": true,
+        "secret": false
+      },
+      {
+        "key": "api_key",
+        "value": "",
+        "enabled": true,
+        "secret": true
+      },
+      {
+        "key": "basicUsername",
+        "value": "",
+        "enabled": true,
+        "secret": false
+      },
+      {
+        "key": "basicPassword",
+        "value": "",
+        "enabled": true,
+        "secret": true
+      }
+    ],
+    "Scripts": {
+      "preRequest": "",
+      "test": ""
+    },
+    "Items": [
+      {
+        "Folder": {
+          "Name": "pet",
+          "Auth": {
+            "type": "inherit",
+            "username": "",
+            "password": "",
+            "token": "",
+            "prefix": "",
+            "apiKey": "",
+            "apiValue": "",
+            "apiIn": ""
+          },
+          "Headers": null,
+          "Scripts": {
+            "preRequest": "",
+            "test": ""
+          },
+          "Items": [
+            {
+              "Folder": null,
+              "Request": {
+                "Request": {
+                  "id": "",
+                  "name": "Add a new pet to the store",
+                  "seq": 0,
+                  "method": "POST",
+                  "url": "{{baseUrl}}/pet",
+                  "pathParams": [],
+                  "query": [],
+                  "headers": [],
+                  "body": {
+                    "type": "raw",
+                    "raw": "{\n  \"category\": {\n    \"id\": 0,\n    \"name\": \"string\"\n  },\n  \"name\": \"doggie\",\n  \"photoUrls\": [\n    \"string\"\n  ],\n  \"tags\": [\n    {\n      \"id\": 0,\n      \"name\": \"string\"\n    }\n  ],\n  \"status\": \"available\"\n}",
+                    "language": "json",
+                    "formData": null,
+                    "urlEncoded": null,
+                    "binaryPath": ""
+                  },
+                  "auth": {
+                    "type": "oauth2",
+                    "username": "",
+                    "password": "",
+                    "token": "",
+                    "prefix": "",
+                    "apiKey": "",
+                    "apiValue": "",
+                    "apiIn": "",
+                    "oauth2": {
+                      "grant": "implicit",
+                      "authUrl": "",
+                      "tokenUrl": "",
+                      "redirectUrl": "",
+                      "clientId": "{{petstore_authClientId}}",
+                      "clientSecret": "",
+                      "clientAuth": "",
+                      "scope": "write:pets read:pets",
+                      "username": "",
+                      "password": "",
+                      "disablePkce": false,
+                      "pkceMethod": "",
+                      "placement": "",
+                      "headerPrefix": "",
+                      "queryParam": "",
+                      "disableAutoRefresh": false,
+                      "extraParams": null
+                    }
+                  },
+                  "settings": {},
+                  "scripts": {
+                    "preRequest": "",
+                    "test": ""
+                  }
+                },
+                "Examples": []
+              }
+            },
+            {
+              "Folder": null,
+              "Request": {
+                "Request": {
+                  "id": "",
+                  "name": "Finds Pets by status",
+                  "seq": 0,
+                  "method": "GET",
+                  "url": "{{baseUrl}}/pet/findByStatus?status=available",
+                  "pathParams": [],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "available",
+                      "enabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "enabled": false
+                    }
+                  ],
+                  "headers": [],
+                  "body": {
+                    "type": "none",
+                    "raw": "",
+                    "language": "",
+                    "formData": null,
+                    "urlEncoded": null,
+                    "binaryPath": ""
+                  },
+                  "auth": {
+                    "type": "oauth2",
+                    "username": "",
+                    "password": "",
+                    "token": "",
+                    "prefix": "",
+                    "apiKey": "",
+                    "apiValue": "",
+                    "apiIn": "",
+                    "oauth2": {
+                      "grant": "implicit",
+                      "authUrl": "",
+                      "tokenUrl": "",
+                      "redirectUrl": "",
+                      "clientId": "{{petstore_authClientId}}",
+                      "clientSecret": "",
+                      "clientAuth": "",
+                      "scope": "write:pets read:pets",
+                      "username": "",
+                      "password": "",
+                      "disablePkce": false,
+                      "pkceMethod": "",
+                      "placement": "",
+                      "headerPrefix": "",
+                      "queryParam": "",
+                      "disableAutoRefresh": false,
+                      "extraParams": null
+                    }
+                  },
+                  "settings": {},
+                  "scripts": {
+                    "preRequest": "",
+                    "test": ""
+                  }
+                },
+                "Examples": [
+                  {
+                    "Name": "200 successful operation",
+                    "Request": {
+                      "id": "",
+                      "name": "Finds Pets by status",
+                      "seq": 0,
+                      "method": "GET",
+                      "url": "{{baseUrl}}/pet/findByStatus?status=available",
+                      "pathParams": [],
+                      "query": [
+                        {
+                          "key": "status",
+                          "value": "available",
+                          "enabled": true
+                        },
+                        {
+                          "key": "limit",
+                          "value": "20",
+                          "enabled": false
+                        }
+                      ],
+                      "headers": [],
+                      "body": {
+                        "type": "none",
+                        "raw": "",
+                        "language": "",
+                        "formData": null,
+                        "urlEncoded": null,
+                        "binaryPath": ""
+                      },
+                      "auth": {
+                        "type": "oauth2",
+                        "username": "",
+                        "password": "",
+                        "token": "",
+                        "prefix": "",
+                        "apiKey": "",
+                        "apiValue": "",
+                        "apiIn": "",
+                        "oauth2": {
+                          "grant": "implicit",
+                          "authUrl": "",
+                          "tokenUrl": "",
+                          "redirectUrl": "",
+                          "clientId": "{{petstore_authClientId}}",
+                          "clientSecret": "",
+                          "clientAuth": "",
+                          "scope": "write:pets read:pets",
+                          "username": "",
+                          "password": "",
+                          "disablePkce": false,
+                          "pkceMethod": "",
+                          "placement": "",
+                          "headerPrefix": "",
+                          "queryParam": "",
+                          "disableAutoRefresh": false,
+                          "extraParams": null
+                        }
+                      },
+                      "settings": {},
+                      "scripts": {
+                        "preRequest": "",
+                        "test": ""
+                      }
+                    },
+                    "StatusCode": 200,
+                    "StatusText": "OK",
+                    "Headers": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "enabled": true
+                      }
+                    ],
+                    "ContentType": "application/json",
+                    "Kind": "json",
+                    "Body": "[\n  {\n    \"id\": 0,\n    \"category\": {\n      \"id\": 0,\n      \"name\": \"string\"\n    },\n    \"name\": \"doggie\",\n    \"photoUrls\": [\n      \"string\"\n    ],\n    \"tags\": [\n      {\n        \"id\": 0,\n        \"name\": \"string\"\n      }\n    ],\n    \"status\": \"available\"\n  }\n]",
+                    "Encoding": ""
+                  }
+                ]
+              }
+            },
+            {
+              "Folder": null,
+              "Request": {
+                "Request": {
+                  "id": "",
+                  "name": "Find pet by ID",
+                  "seq": 0,
+                  "method": "GET",
+                  "url": "{{baseUrl}}/pet/:petId",
+                  "pathParams": [
+                    {
+                      "key": "petId",
+                      "value": "10",
+                      "enabled": true
+                    }
+                  ],
+                  "query": [],
+                  "headers": [],
+                  "body": {
+                    "type": "none",
+                    "raw": "",
+                    "language": "",
+                    "formData": null,
+                    "urlEncoded": null,
+                    "binaryPath": ""
+                  },
+                  "auth": {
+                    "type": "apikey",
+                    "username": "",
+                    "password": "",
+                    "token": "",
+                    "prefix": "",
+                    "apiKey": "api_key",
+                    "apiValue": "{{api_key}}",
+                    "apiIn": "header"
+                  },
+                  "settings": {},
+                  "scripts": {
+                    "preRequest": "",
+                    "test": ""
+                  }
+                },
+                "Examples": [
+                  {
+                    "Name": "200 successful operation",
+                    "Request": {
+                      "id": "",
+                      "name": "Find pet by ID",
+                      "seq": 0,
+                      "method": "GET",
+                      "url": "{{baseUrl}}/pet/:petId",
+                      "pathParams": [
+                        {
+                          "key": "petId",
+                          "value": "10",
+                          "enabled": true
+                        }
+                      ],
+                      "query": [],
+                      "headers": [],
+                      "body": {
+                        "type": "none",
+                        "raw": "",
+                        "language": "",
+                        "formData": null,
+                        "urlEncoded": null,
+                        "binaryPath": ""
+                      },
+                      "auth": {
+                        "type": "apikey",
+                        "username": "",
+                        "password": "",
+                        "token": "",
+                        "prefix": "",
+                        "apiKey": "api_key",
+                        "apiValue": "{{api_key}}",
+                        "apiIn": "header"
+                      },
+                      "settings": {},
+                      "scripts": {
+                        "preRequest": "",
+                        "test": ""
+                      }
+                    },
+                    "StatusCode": 200,
+                    "StatusText": "OK",
+                    "Headers": [
+                      {
+                        "key": "X-Rate-Limit",
+                        "value": "100",
+                        "enabled": true
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "enabled": true
+                      }
+                    ],
+                    "ContentType": "application/json",
+                    "Kind": "json",
+                    "Body": "{\n  \"id\": 10,\n  \"name\": \"doggie\",\n  \"status\": \"available\"\n}",
+                    "Encoding": ""
+                  },
+                  {
+                    "Name": "404 Not found",
+                    "Request": {
+                      "id": "",
+                      "name": "Find pet by ID",
+                      "seq": 0,
+                      "method": "GET",
+                      "url": "{{baseUrl}}/pet/:petId",
+                      "pathParams": [
+                        {
+                          "key": "petId",
+                          "value": "10",
+                          "enabled": true
+                        }
+                      ],
+                      "query": [],
+                      "headers": [],
+                      "body": {
+                        "type": "none",
+                        "raw": "",
+                        "language": "",
+                        "formData": null,
+                        "urlEncoded": null,
+                        "binaryPath": ""
+                      },
+                      "auth": {
+                        "type": "apikey",
+                        "username": "",
+                        "password": "",
+                        "token": "",
+                        "prefix": "",
+                        "apiKey": "api_key",
+                        "apiValue": "{{api_key}}",
+                        "apiIn": "header"
+                      },
+                      "settings": {},
+                      "scripts": {
+                        "preRequest": "",
+                        "test": ""
+                      }
+                    },
+                    "StatusCode": 404,
+                    "StatusText": "Not Found",
+                    "Headers": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "enabled": true
+                      }
+                    ],
+                    "ContentType": "application/json",
+                    "Kind": "json",
+                    "Body": "{\n  \"code\": 0,\n  \"type\": \"string\",\n  \"message\": \"string\"\n}",
+                    "Encoding": ""
+                  }
+                ]
+              }
+            },
+            {
+              "Folder": null,
+              "Request": {
+                "Request": {
+                  "id": "",
+                  "name": "Updates a pet in the store with form data",
+                  "seq": 0,
+                  "method": "POST",
+                  "url": "{{baseUrl}}/pet/:petId",
+                  "pathParams": [
+                    {
+                      "key": "petId",
+                      "value": "10",
+                      "enabled": true
+                    }
+                  ],
+                  "query": [],
+                  "headers": [],
+                  "body": {
+                    "type": "urlencoded",
+                    "raw": "",
+                    "language": "",
+                    "formData": null,
+                    "urlEncoded": [
+                      {
+                        "key": "name",
+                        "value": "doggie",
+                        "enabled": true
+                      },
+                      {
+                        "key": "status",
+                        "value": "string",
+                        "enabled": true
+                      }
+                    ],
+                    "binaryPath": ""
+                  },
+                  "auth": {
+                    "type": "oauth2",
+                    "username": "",
+                    "password": "",
+                    "token": "",
+                    "prefix": "",
+                    "apiKey": "",
+                    "apiValue": "",
+                    "apiIn": "",
+                    "oauth2": {
+                      "grant": "implicit",
+                      "authUrl": "",
+                      "tokenUrl": "",
+                      "redirectUrl": "",
+                      "clientId": "{{petstore_authClientId}}",
+                      "clientSecret": "",
+                      "clientAuth": "",
+                      "scope": "write:pets read:pets",
+                      "username": "",
+                      "password": "",
+                      "disablePkce": false,
+                      "pkceMethod": "",
+                      "placement": "",
+                      "headerPrefix": "",
+                      "queryParam": "",
+                      "disableAutoRefresh": false,
+                      "extraParams": null
+                    }
+                  },
+                  "settings": {},
+                  "scripts": {
+                    "preRequest": "",
+                    "test": ""
+                  }
+                },
+                "Examples": []
+              }
+            },
+            {
+              "Folder": null,
+              "Request": {
+                "Request": {
+                  "id": "",
+                  "name": "uploads an image",
+                  "seq": 0,
+                  "method": "POST",
+                  "url": "{{baseUrl}}/pet/:petId/uploadImage",
+                  "pathParams": [
+                    {
+                      "key": "petId",
+                      "value": "10",
+                      "enabled": true
+                    }
+                  ],
+                  "query": [],
+                  "headers": [],
+                  "body": {
+                    "type": "form-data",
+                    "raw": "",
+                    "language": "",
+                    "formData": [
+                      {
+                        "key": "additionalMetadata",
+                        "kind": "text",
+                        "value": "string",
+                        "filePath": "",
+                        "contentType": "",
+                        "enabled": true
+                      },
+                      {
+                        "key": "file",
+                        "kind": "file",
+                        "value": "",
+                        "filePath": "",
+                        "contentType": "",
+                        "enabled": true
+                      }
+                    ],
+                    "urlEncoded": null,
+                    "binaryPath": ""
+                  },
+                  "auth": {
+                    "type": "oauth2",
+                    "username": "",
+                    "password": "",
+                    "token": "",
+                    "prefix": "",
+                    "apiKey": "",
+                    "apiValue": "",
+                    "apiIn": "",
+                    "oauth2": {
+                      "grant": "implicit",
+                      "authUrl": "",
+                      "tokenUrl": "",
+                      "redirectUrl": "",
+                      "clientId": "{{petstore_authClientId}}",
+                      "clientSecret": "",
+                      "clientAuth": "",
+                      "scope": "write:pets read:pets",
+                      "username": "",
+                      "password": "",
+                      "disablePkce": false,
+                      "pkceMethod": "",
+                      "placement": "",
+                      "headerPrefix": "",
+                      "queryParam": "",
+                      "disableAutoRefresh": false,
+                      "extraParams": null
+                    }
+                  },
+                  "settings": {},
+                  "scripts": {
+                    "preRequest": "",
+                    "test": ""
+                  }
+                },
+                "Examples": [
+                  {
+                    "Name": "200 successful operation",
+                    "Request": {
+                      "id": "",
+                      "name": "uploads an image",
+                      "seq": 0,
+                      "method": "POST",
+                      "url": "{{baseUrl}}/pet/:petId/uploadImage",
+                      "pathParams": [
+                        {
+                          "key": "petId",
+                          "value": "10",
+                          "enabled": true
+                        }
+                      ],
+                      "query": [],
+                      "headers": [],
+                      "body": {
+                        "type": "form-data",
+                        "raw": "",
+                        "language": "",
+                        "formData": [
+                          {
+                            "key": "additionalMetadata",
+                            "kind": "text",
+                            "value": "string",
+                            "filePath": "",
+                            "contentType": "",
+                            "enabled": true
+                          },
+                          {
+                            "key": "file",
+                            "kind": "file",
+                            "value": "",
+                            "filePath": "",
+                            "contentType": "",
+                            "enabled": true
+                          }
+                        ],
+                        "urlEncoded": null,
+                        "binaryPath": ""
+                      },
+                      "auth": {
+                        "type": "oauth2",
+                        "username": "",
+                        "password": "",
+                        "token": "",
+                        "prefix": "",
+                        "apiKey": "",
+                        "apiValue": "",
+                        "apiIn": "",
+                        "oauth2": {
+                          "grant": "implicit",
+                          "authUrl": "",
+                          "tokenUrl": "",
+                          "redirectUrl": "",
+                          "clientId": "{{petstore_authClientId}}",
+                          "clientSecret": "",
+                          "clientAuth": "",
+                          "scope": "write:pets read:pets",
+                          "username": "",
+                          "password": "",
+                          "disablePkce": false,
+                          "pkceMethod": "",
+                          "placement": "",
+                          "headerPrefix": "",
+                          "queryParam": "",
+                          "disableAutoRefresh": false,
+                          "extraParams": null
+                        }
+                      },
+                      "settings": {},
+                      "scripts": {
+                        "preRequest": "",
+                        "test": ""
+                      }
+                    },
+                    "StatusCode": 200,
+                    "StatusText": "OK",
+                    "Headers": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "enabled": true
+                      }
+                    ],
+                    "ContentType": "application/json",
+                    "Kind": "json",
+                    "Body": "{\n  \"code\": 0,\n  \"type\": \"string\",\n  \"message\": \"string\"\n}",
+                    "Encoding": ""
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "Request": null
+      },
+      {
+        "Folder": {
+          "Name": "store",
+          "Auth": {
+            "type": "inherit",
+            "username": "",
+            "password": "",
+            "token": "",
+            "prefix": "",
+            "apiKey": "",
+            "apiValue": "",
+            "apiIn": ""
+          },
+          "Headers": null,
+          "Scripts": {
+            "preRequest": "",
+            "test": ""
+          },
+          "Items": [
+            {
+              "Folder": null,
+              "Request": {
+                "Request": {
+                  "id": "",
+                  "name": "Returns pet inventories by status",
+                  "seq": 0,
+                  "method": "GET",
+                  "url": "{{baseUrl}}/store/inventory",
+                  "pathParams": [],
+                  "query": [],
+                  "headers": [],
+                  "body": {
+                    "type": "none",
+                    "raw": "",
+                    "language": "",
+                    "formData": null,
+                    "urlEncoded": null,
+                    "binaryPath": ""
+                  },
+                  "auth": {
+                    "type": "apikey",
+                    "username": "",
+                    "password": "",
+                    "token": "",
+                    "prefix": "",
+                    "apiKey": "api_key",
+                    "apiValue": "{{api_key}}",
+                    "apiIn": "header"
+                  },
+                  "settings": {},
+                  "scripts": {
+                    "preRequest": "",
+                    "test": ""
+                  }
+                },
+                "Examples": [
+                  {
+                    "Name": "200 successful operation",
+                    "Request": {
+                      "id": "",
+                      "name": "Returns pet inventories by status",
+                      "seq": 0,
+                      "method": "GET",
+                      "url": "{{baseUrl}}/store/inventory",
+                      "pathParams": [],
+                      "query": [],
+                      "headers": [],
+                      "body": {
+                        "type": "none",
+                        "raw": "",
+                        "language": "",
+                        "formData": null,
+                        "urlEncoded": null,
+                        "binaryPath": ""
+                      },
+                      "auth": {
+                        "type": "apikey",
+                        "username": "",
+                        "password": "",
+                        "token": "",
+                        "prefix": "",
+                        "apiKey": "api_key",
+                        "apiValue": "{{api_key}}",
+                        "apiIn": "header"
+                      },
+                      "settings": {},
+                      "scripts": {
+                        "preRequest": "",
+                        "test": ""
+                      }
+                    },
+                    "StatusCode": 200,
+                    "StatusText": "OK",
+                    "Headers": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "enabled": true
+                      }
+                    ],
+                    "ContentType": "application/json",
+                    "Kind": "json",
+                    "Body": "{}",
+                    "Encoding": ""
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "Request": null
+      },
+      {
+        "Folder": {
+          "Name": "user",
+          "Auth": {
+            "type": "inherit",
+            "username": "",
+            "password": "",
+            "token": "",
+            "prefix": "",
+            "apiKey": "",
+            "apiValue": "",
+            "apiIn": ""
+          },
+          "Headers": null,
+          "Scripts": {
+            "preRequest": "",
+            "test": ""
+          },
+          "Items": [
+            {
+              "Folder": null,
+              "Request": {
+                "Request": {
+                  "id": "",
+                  "name": "Logs user into the system",
+                  "seq": 0,
+                  "method": "GET",
+                  "url": "{{baseUrl}}/user/login?username\u0026password",
+                  "pathParams": [],
+                  "query": [
+                    {
+                      "key": "username",
+                      "value": "",
+                      "enabled": true
+                    },
+                    {
+                      "key": "password",
+                      "value": "",
+                      "enabled": true
+                    },
+                    {
+                      "key": "tags",
+                      "value": "a|b",
+                      "enabled": false
+                    }
+                  ],
+                  "headers": [
+                    {
+                      "key": "X-Request-Id",
+                      "value": "abc",
+                      "enabled": false
+                    }
+                  ],
+                  "body": {
+                    "type": "none",
+                    "raw": "",
+                    "language": "",
+                    "formData": null,
+                    "urlEncoded": null,
+                    "binaryPath": ""
+                  },
+                  "auth": {
+                    "type": "basic",
+                    "username": "{{basicUsername}}",
+                    "password": "{{basicPassword}}",
+                    "token": "",
+                    "prefix": "",
+                    "apiKey": "",
+                    "apiValue": "",
+                    "apiIn": ""
+                  },
+                  "settings": {},
+                  "scripts": {
+                    "preRequest": "",
+                    "test": ""
+                  }
+                },
+                "Examples": [
+                  {
+                    "Name": "200 successful operation",
+                    "Request": {
+                      "id": "",
+                      "name": "Logs user into the system",
+                      "seq": 0,
+                      "method": "GET",
+                      "url": "{{baseUrl}}/user/login?username\u0026password",
+                      "pathParams": [],
+                      "query": [
+                        {
+                          "key": "username",
+                          "value": "",
+                          "enabled": true
+                        },
+                        {
+                          "key": "password",
+                          "value": "",
+                          "enabled": true
+                        },
+                        {
+                          "key": "tags",
+                          "value": "a|b",
+                          "enabled": false
+                        }
+                      ],
+                      "headers": [
+                        {
+                          "key": "X-Request-Id",
+                          "value": "abc",
+                          "enabled": false
+                        }
+                      ],
+                      "body": {
+                        "type": "none",
+                        "raw": "",
+                        "language": "",
+                        "formData": null,
+                        "urlEncoded": null,
+                        "binaryPath": ""
+                      },
+                      "auth": {
+                        "type": "basic",
+                        "username": "{{basicUsername}}",
+                        "password": "{{basicPassword}}",
+                        "token": "",
+                        "prefix": "",
+                        "apiKey": "",
+                        "apiValue": "",
+                        "apiIn": ""
+                      },
+                      "settings": {},
+                      "scripts": {
+                        "preRequest": "",
+                        "test": ""
+                      }
+                    },
+                    "StatusCode": 200,
+                    "StatusText": "OK",
+                    "Headers": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "enabled": true
+                      }
+                    ],
+                    "ContentType": "application/json",
+                    "Kind": "json",
+                    "Body": "\"string\"",
+                    "Encoding": ""
+                  }
+                ]
+              }
+            },
+            {
+              "Folder": null,
+              "Request": {
+                "Request": {
+                  "id": "",
+                  "name": "Logs out current logged in user session",
+                  "seq": 0,
+                  "method": "GET",
+                  "url": "{{baseUrl}}/user/logout",
+                  "pathParams": [],
+                  "query": [],
+                  "headers": [],
+                  "body": {
+                    "type": "none",
+                    "raw": "",
+                    "language": "",
+                    "formData": null,
+                    "urlEncoded": null,
+                    "binaryPath": ""
+                  },
+                  "auth": {
+                    "type": "inherit",
+                    "username": "",
+                    "password": "",
+                    "token": "",
+                    "prefix": "",
+                    "apiKey": "",
+                    "apiValue": "",
+                    "apiIn": ""
+                  },
+                  "settings": {},
+                  "scripts": {
+                    "preRequest": "",
+                    "test": ""
+                  }
+                },
+                "Examples": []
+              }
+            }
+          ]
+        },
+        "Request": null
+      }
+    ]
+  },
+  "Variables": null,
+  "Warnings": [
+    {
+      "where": "",
+      "message": "The definition lists 2 servers; baseUrl is set to the first (https://petstore.swagger.io/v2). The others: http://petstore.swagger.io/v2."
+    }
+  ]
+}

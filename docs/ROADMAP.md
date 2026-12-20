@@ -22,6 +22,10 @@ exporting to Postman (collection v2.1, environments, globals; never secret
 values) have their own plan, [PLAN-POSTMAN.md](PLAN-POSTMAN.md), and are done
 in code; their smoke tests are in [SMOKE-TEST.md](SMOKE-TEST.md).
 
+Importing OpenAPI definitions (Swagger 2.0, OpenAPI 3.0/3.1/3.2, JSON or YAML)
+as collections has its own plan, [PLAN-OPENAPI.md](PLAN-OPENAPI.md), and is done
+in code; its smoke test is in [SMOKE-TEST.md](SMOKE-TEST.md).
+
 Non-REST protocols (GraphQL, gRPC, WebSocket) are not planned.
 
 ---
@@ -67,7 +71,8 @@ Non-REST protocols (GraphQL, gRPC, WebSocket) are not planned.
 - Code generation: cURL, JavaScript (fetch / axios), Python (requests), Go,
   Java, PHP.
 - Not in this tier: Postman collections (since done separately, see
-  PLAN-POSTMAN.md). OpenAPI and HAR import are deferred to Tier 4.
+  PLAN-POSTMAN.md). OpenAPI import (since done, see PLAN-OPENAPI.md) and HAR import are
+  deferred to Tier 4.
 
 **UX**
 - Command palette (requests, collections, actions).
@@ -127,7 +132,7 @@ Moved here from Tier 3 (see PLAN-TIER3.md for the reasons):
 - Response diff between two runs. (History entries are done: PLAN-RESPONSE-TOOLS.md.)
 - JMESPath filter on responses. (JSONPath is done.)
 - Response validation against OpenAPI. (JSON Schema in scripts is done.)
-- OpenAPI 3.x and HAR import.
+- HAR import. (OpenAPI/Swagger import is done, see PLAN-OPENAPI.md.)
 - Team sharing and sync. This needs a backend and is the largest item; git
   workspaces already cover basic sharing.
 

@@ -1,0 +1,886 @@
+{
+  "Kind": "collection",
+  "Name": "Shop API (v2.1)",
+  "Source": "openapi",
+  "Version": "OpenAPI 3.0.3",
+  "Servers": 2,
+  "Environments": null,
+  "Collection": {
+    "Auth": {
+      "type": "bearer",
+      "username": "",
+      "password": "",
+      "token": "{{bearerAuthToken}}",
+      "prefix": "",
+      "apiKey": "",
+      "apiValue": "",
+      "apiIn": ""
+    },
+    "Headers": [],
+    "Variables": [
+      {
+        "key": "baseUrl",
+        "value": "https://{{region}}.shop.example.com/api/{{version}}",
+        "enabled": true,
+        "secret": false
+      },
+      {
+        "key": "region",
+        "value": "eu",
+        "enabled": true,
+        "secret": false
+      },
+      {
+        "key": "version",
+        "value": "v2",
+        "enabled": true,
+        "secret": false
+      },
+      {
+        "key": "bearerAuthToken",
+        "value": "",
+        "enabled": true,
+        "secret": true
+      },
+      {
+        "key": "apiKey",
+        "value": "",
+        "enabled": true,
+        "secret": true
+      }
+    ],
+    "Scripts": {
+      "preRequest": "",
+      "test": ""
+    },
+    "Items": [
+      {
+        "Folder": {
+          "Name": "orders",
+          "Auth": {
+            "type": "inherit",
+            "username": "",
+            "password": "",
+            "token": "",
+            "prefix": "",
+            "apiKey": "",
+            "apiValue": "",
+            "apiIn": ""
+          },
+          "Headers": null,
+          "Scripts": {
+            "preRequest": "",
+            "test": ""
+          },
+          "Items": [
+            {
+              "Folder": null,
+              "Request": {
+                "Request": {
+                  "id": "",
+                  "name": "listOrders",
+                  "seq": 0,
+                  "method": "GET",
+                  "url": "{{baseUrl}}/orders",
+                  "pathParams": [],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "",
+                      "enabled": false
+                    },
+                    {
+                      "key": "filter[status]",
+                      "value": "open",
+                      "enabled": false
+                    },
+                    {
+                      "key": "filter[customer]",
+                      "value": "c1",
+                      "enabled": false
+                    },
+                    {
+                      "key": "ids",
+                      "value": "1,2,3",
+                      "enabled": false
+                    }
+                  ],
+                  "headers": [
+                    {
+                      "key": "Cookie",
+                      "value": "session=s3cr3t",
+                      "enabled": true
+                    }
+                  ],
+                  "body": {
+                    "type": "none",
+                    "raw": "",
+                    "language": "",
+                    "formData": null,
+                    "urlEncoded": null,
+                    "binaryPath": ""
+                  },
+                  "auth": {
+                    "type": "inherit",
+                    "username": "",
+                    "password": "",
+                    "token": "",
+                    "prefix": "",
+                    "apiKey": "",
+                    "apiValue": "",
+                    "apiIn": ""
+                  },
+                  "settings": {},
+                  "scripts": {
+                    "preRequest": "",
+                    "test": ""
+                  }
+                },
+                "Examples": [
+                  {
+                    "Name": "200 No orders",
+                    "Request": {
+                      "id": "",
+                      "name": "listOrders",
+                      "seq": 0,
+                      "method": "GET",
+                      "url": "{{baseUrl}}/orders",
+                      "pathParams": [],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "",
+                          "enabled": false
+                        },
+                        {
+                          "key": "filter[status]",
+                          "value": "open",
+                          "enabled": false
+                        },
+                        {
+                          "key": "filter[customer]",
+                          "value": "c1",
+                          "enabled": false
+                        },
+                        {
+                          "key": "ids",
+                          "value": "1,2,3",
+                          "enabled": false
+                        }
+                      ],
+                      "headers": [
+                        {
+                          "key": "Cookie",
+                          "value": "session=s3cr3t",
+                          "enabled": true
+                        }
+                      ],
+                      "body": {
+                        "type": "none",
+                        "raw": "",
+                        "language": "",
+                        "formData": null,
+                        "urlEncoded": null,
+                        "binaryPath": ""
+                      },
+                      "auth": {
+                        "type": "inherit",
+                        "username": "",
+                        "password": "",
+                        "token": "",
+                        "prefix": "",
+                        "apiKey": "",
+                        "apiValue": "",
+                        "apiIn": ""
+                      },
+                      "settings": {},
+                      "scripts": {
+                        "preRequest": "",
+                        "test": ""
+                      }
+                    },
+                    "StatusCode": 200,
+                    "StatusText": "OK",
+                    "Headers": [
+                      {
+                        "key": "X-Total",
+                        "value": "42",
+                        "enabled": true
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "enabled": true
+                      }
+                    ],
+                    "ContentType": "application/json",
+                    "Kind": "json",
+                    "Body": "[]",
+                    "Encoding": ""
+                  },
+                  {
+                    "Name": "200 One order",
+                    "Request": {
+                      "id": "",
+                      "name": "listOrders",
+                      "seq": 0,
+                      "method": "GET",
+                      "url": "{{baseUrl}}/orders",
+                      "pathParams": [],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "",
+                          "enabled": false
+                        },
+                        {
+                          "key": "filter[status]",
+                          "value": "open",
+                          "enabled": false
+                        },
+                        {
+                          "key": "filter[customer]",
+                          "value": "c1",
+                          "enabled": false
+                        },
+                        {
+                          "key": "ids",
+                          "value": "1,2,3",
+                          "enabled": false
+                        }
+                      ],
+                      "headers": [
+                        {
+                          "key": "Cookie",
+                          "value": "session=s3cr3t",
+                          "enabled": true
+                        }
+                      ],
+                      "body": {
+                        "type": "none",
+                        "raw": "",
+                        "language": "",
+                        "formData": null,
+                        "urlEncoded": null,
+                        "binaryPath": ""
+                      },
+                      "auth": {
+                        "type": "inherit",
+                        "username": "",
+                        "password": "",
+                        "token": "",
+                        "prefix": "",
+                        "apiKey": "",
+                        "apiValue": "",
+                        "apiIn": ""
+                      },
+                      "settings": {},
+                      "scripts": {
+                        "preRequest": "",
+                        "test": ""
+                      }
+                    },
+                    "StatusCode": 200,
+                    "StatusText": "OK",
+                    "Headers": [
+                      {
+                        "key": "X-Total",
+                        "value": "42",
+                        "enabled": true
+                      },
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "enabled": true
+                      }
+                    ],
+                    "ContentType": "application/json",
+                    "Kind": "json",
+                    "Body": "[\n  {\n    \"id\": \"o1\",\n    \"total\": 9.5\n  }\n]",
+                    "Encoding": ""
+                  },
+                  {
+                    "Name": "default Unexpected error",
+                    "Request": {
+                      "id": "",
+                      "name": "listOrders",
+                      "seq": 0,
+                      "method": "GET",
+                      "url": "{{baseUrl}}/orders",
+                      "pathParams": [],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "",
+                          "enabled": false
+                        },
+                        {
+                          "key": "filter[status]",
+                          "value": "open",
+                          "enabled": false
+                        },
+                        {
+                          "key": "filter[customer]",
+                          "value": "c1",
+                          "enabled": false
+                        },
+                        {
+                          "key": "ids",
+                          "value": "1,2,3",
+                          "enabled": false
+                        }
+                      ],
+                      "headers": [
+                        {
+                          "key": "Cookie",
+                          "value": "session=s3cr3t",
+                          "enabled": true
+                        }
+                      ],
+                      "body": {
+                        "type": "none",
+                        "raw": "",
+                        "language": "",
+                        "formData": null,
+                        "urlEncoded": null,
+                        "binaryPath": ""
+                      },
+                      "auth": {
+                        "type": "inherit",
+                        "username": "",
+                        "password": "",
+                        "token": "",
+                        "prefix": "",
+                        "apiKey": "",
+                        "apiValue": "",
+                        "apiIn": ""
+                      },
+                      "settings": {},
+                      "scripts": {
+                        "preRequest": "",
+                        "test": ""
+                      }
+                    },
+                    "StatusCode": 500,
+                    "StatusText": "Internal Server Error",
+                    "Headers": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "enabled": true
+                      }
+                    ],
+                    "ContentType": "application/json",
+                    "Kind": "json",
+                    "Body": "{\n  \"message\": \"string\"\n}",
+                    "Encoding": ""
+                  }
+                ]
+              }
+            },
+            {
+              "Folder": null,
+              "Request": {
+                "Request": {
+                  "id": "",
+                  "name": "Create an order",
+                  "seq": 0,
+                  "method": "POST",
+                  "url": "{{baseUrl}}/orders",
+                  "pathParams": [],
+                  "query": [],
+                  "headers": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/vnd.shop+json",
+                      "enabled": true
+                    }
+                  ],
+                  "body": {
+                    "type": "raw",
+                    "raw": "{\n  \"items\": [\n    {\n      \"sku\": \"string\",\n      \"quantity\": 1\n    }\n  ],\n  \"note\": \"string\",\n  \"payment\": {\n    \"number\": \"4242424242424242\"\n  },\n  \"callbackUrl\": \"https://example.com\",\n  \"password\": \"string\"\n}",
+                    "language": "json",
+                    "formData": null,
+                    "urlEncoded": null,
+                    "binaryPath": ""
+                  },
+                  "auth": {
+                    "type": "inherit",
+                    "username": "",
+                    "password": "",
+                    "token": "",
+                    "prefix": "",
+                    "apiKey": "",
+                    "apiValue": "",
+                    "apiIn": ""
+                  },
+                  "settings": {},
+                  "scripts": {
+                    "preRequest": "",
+                    "test": ""
+                  }
+                },
+                "Examples": [
+                  {
+                    "Name": "201 Created",
+                    "Request": {
+                      "id": "",
+                      "name": "Create an order",
+                      "seq": 0,
+                      "method": "POST",
+                      "url": "{{baseUrl}}/orders",
+                      "pathParams": [],
+                      "query": [],
+                      "headers": [
+                        {
+                          "key": "Content-Type",
+                          "value": "application/vnd.shop+json",
+                          "enabled": true
+                        }
+                      ],
+                      "body": {
+                        "type": "raw",
+                        "raw": "{\n  \"items\": [\n    {\n      \"sku\": \"string\",\n      \"quantity\": 1\n    }\n  ],\n  \"note\": \"string\",\n  \"payment\": {\n    \"number\": \"4242424242424242\"\n  },\n  \"callbackUrl\": \"https://example.com\",\n  \"password\": \"string\"\n}",
+                        "language": "json",
+                        "formData": null,
+                        "urlEncoded": null,
+                        "binaryPath": ""
+                      },
+                      "auth": {
+                        "type": "inherit",
+                        "username": "",
+                        "password": "",
+                        "token": "",
+                        "prefix": "",
+                        "apiKey": "",
+                        "apiValue": "",
+                        "apiIn": ""
+                      },
+                      "settings": {},
+                      "scripts": {
+                        "preRequest": "",
+                        "test": ""
+                      }
+                    },
+                    "StatusCode": 201,
+                    "StatusText": "Created",
+                    "Headers": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "enabled": true
+                      }
+                    ],
+                    "ContentType": "application/json",
+                    "Kind": "json",
+                    "Body": "{\n  \"items\": [\n    {\n      \"sku\": \"string\",\n      \"quantity\": 1\n    }\n  ],\n  \"note\": \"string\",\n  \"payment\": {\n    \"number\": \"4242424242424242\"\n  },\n  \"callbackUrl\": \"https://example.com\",\n  \"id\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\n  \"total\": 9.99,\n  \"parent\": null\n}",
+                    "Encoding": ""
+                  }
+                ]
+              }
+            },
+            {
+              "Folder": null,
+              "Request": {
+                "Request": {
+                  "id": "",
+                  "name": "Get an order",
+                  "seq": 0,
+                  "method": "GET",
+                  "url": "{{baseUrl}}/orders/:orderId",
+                  "pathParams": [
+                    {
+                      "key": "orderId",
+                      "value": "",
+                      "enabled": true
+                    }
+                  ],
+                  "query": [],
+                  "headers": [],
+                  "body": {
+                    "type": "none",
+                    "raw": "",
+                    "language": "",
+                    "formData": null,
+                    "urlEncoded": null,
+                    "binaryPath": ""
+                  },
+                  "auth": {
+                    "type": "none",
+                    "username": "",
+                    "password": "",
+                    "token": "",
+                    "prefix": "",
+                    "apiKey": "",
+                    "apiValue": "",
+                    "apiIn": ""
+                  },
+                  "settings": {},
+                  "scripts": {
+                    "preRequest": "",
+                    "test": ""
+                  }
+                },
+                "Examples": [
+                  {
+                    "Name": "200 The order",
+                    "Request": {
+                      "id": "",
+                      "name": "Get an order",
+                      "seq": 0,
+                      "method": "GET",
+                      "url": "{{baseUrl}}/orders/:orderId",
+                      "pathParams": [
+                        {
+                          "key": "orderId",
+                          "value": "",
+                          "enabled": true
+                        }
+                      ],
+                      "query": [],
+                      "headers": [],
+                      "body": {
+                        "type": "none",
+                        "raw": "",
+                        "language": "",
+                        "formData": null,
+                        "urlEncoded": null,
+                        "binaryPath": ""
+                      },
+                      "auth": {
+                        "type": "none",
+                        "username": "",
+                        "password": "",
+                        "token": "",
+                        "prefix": "",
+                        "apiKey": "",
+                        "apiValue": "",
+                        "apiIn": ""
+                      },
+                      "settings": {},
+                      "scripts": {
+                        "preRequest": "",
+                        "test": ""
+                      }
+                    },
+                    "StatusCode": 200,
+                    "StatusText": "OK",
+                    "Headers": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/xml",
+                        "enabled": true
+                      }
+                    ],
+                    "ContentType": "application/xml",
+                    "Kind": "xml",
+                    "Body": "\u003c?xml version=\"1.0\" encoding=\"UTF-8\"?\u003e\n\u003cOrder\u003e\n  \u003citems\u003e\n    \u003csku\u003estring\u003c/sku\u003e\n    \u003cquantity\u003e1\u003c/quantity\u003e\n  \u003c/items\u003e\n  \u003cnote\u003estring\u003c/note\u003e\n  \u003cpayment\u003e\n    \u003cnumber\u003e4242424242424242\u003c/number\u003e\n  \u003c/payment\u003e\n  \u003ccallbackUrl\u003ehttps://example.com\u003c/callbackUrl\u003e\n  \u003cid\u003e3fa85f64-5717-4562-b3fc-2c963f66afa6\u003c/id\u003e\n  \u003ctotal\u003e9.99\u003c/total\u003e\n  \u003cparent\u003e\u003c/parent\u003e\n\u003c/Order\u003e",
+                    "Encoding": ""
+                  }
+                ]
+              }
+            },
+            {
+              "Folder": null,
+              "Request": {
+                "Request": {
+                  "id": "",
+                  "name": "Cancel an order",
+                  "seq": 0,
+                  "method": "DELETE",
+                  "url": "{{baseUrl}}/orders/:orderId",
+                  "pathParams": [
+                    {
+                      "key": "orderId",
+                      "value": "",
+                      "enabled": true
+                    }
+                  ],
+                  "query": [],
+                  "headers": [
+                    {
+                      "key": "X-Reason",
+                      "value": "customer",
+                      "enabled": true
+                    }
+                  ],
+                  "body": {
+                    "type": "none",
+                    "raw": "",
+                    "language": "",
+                    "formData": null,
+                    "urlEncoded": null,
+                    "binaryPath": ""
+                  },
+                  "auth": {
+                    "type": "apikey",
+                    "username": "",
+                    "password": "",
+                    "token": "",
+                    "prefix": "",
+                    "apiKey": "key",
+                    "apiValue": "{{apiKey}}",
+                    "apiIn": "query"
+                  },
+                  "settings": {},
+                  "scripts": {
+                    "preRequest": "",
+                    "test": ""
+                  }
+                },
+                "Examples": []
+              }
+            }
+          ]
+        },
+        "Request": null
+      },
+      {
+        "Folder": {
+          "Name": "products",
+          "Auth": {
+            "type": "inherit",
+            "username": "",
+            "password": "",
+            "token": "",
+            "prefix": "",
+            "apiKey": "",
+            "apiValue": "",
+            "apiIn": ""
+          },
+          "Headers": null,
+          "Scripts": {
+            "preRequest": "",
+            "test": ""
+          },
+          "Items": [
+            {
+              "Folder": null,
+              "Request": {
+                "Request": {
+                  "id": "",
+                  "name": "Product image",
+                  "seq": 0,
+                  "method": "GET",
+                  "url": "https://cdn.shop.example.com/products/:product_id/images/{{name}}.png",
+                  "pathParams": [
+                    {
+                      "key": "product_id",
+                      "value": "",
+                      "enabled": true
+                    }
+                  ],
+                  "query": [],
+                  "headers": [],
+                  "body": {
+                    "type": "none",
+                    "raw": "",
+                    "language": "",
+                    "formData": null,
+                    "urlEncoded": null,
+                    "binaryPath": ""
+                  },
+                  "auth": {
+                    "type": "inherit",
+                    "username": "",
+                    "password": "",
+                    "token": "",
+                    "prefix": "",
+                    "apiKey": "",
+                    "apiValue": "",
+                    "apiIn": ""
+                  },
+                  "settings": {},
+                  "scripts": {
+                    "preRequest": "",
+                    "test": ""
+                  }
+                },
+                "Examples": []
+              }
+            },
+            {
+              "Folder": null,
+              "Request": {
+                "Request": {
+                  "id": "",
+                  "name": "Upload a product image",
+                  "seq": 0,
+                  "method": "PUT",
+                  "url": "{{baseUrl}}/products/:id/image",
+                  "pathParams": [
+                    {
+                      "key": "id",
+                      "value": "7",
+                      "enabled": true
+                    }
+                  ],
+                  "query": [],
+                  "headers": [],
+                  "body": {
+                    "type": "form-data",
+                    "raw": "",
+                    "language": "",
+                    "formData": [
+                      {
+                        "key": "caption",
+                        "kind": "text",
+                        "value": "Front",
+                        "filePath": "",
+                        "contentType": "",
+                        "enabled": true
+                      },
+                      {
+                        "key": "image",
+                        "kind": "file",
+                        "value": "",
+                        "filePath": "",
+                        "contentType": "image/png",
+                        "enabled": true
+                      }
+                    ],
+                    "urlEncoded": null,
+                    "binaryPath": ""
+                  },
+                  "auth": {
+                    "type": "inherit",
+                    "username": "",
+                    "password": "",
+                    "token": "",
+                    "prefix": "",
+                    "apiKey": "",
+                    "apiValue": "",
+                    "apiIn": ""
+                  },
+                  "settings": {},
+                  "scripts": {
+                    "preRequest": "",
+                    "test": ""
+                  }
+                },
+                "Examples": []
+              }
+            }
+          ]
+        },
+        "Request": null
+      },
+      {
+        "Folder": null,
+        "Request": {
+          "Request": {
+            "id": "",
+            "name": "Health check",
+            "seq": 0,
+            "method": "GET",
+            "url": "{{baseUrl}}/health",
+            "pathParams": [],
+            "query": [],
+            "headers": [],
+            "body": {
+              "type": "none",
+              "raw": "",
+              "language": "",
+              "formData": null,
+              "urlEncoded": null,
+              "binaryPath": ""
+            },
+            "auth": {
+              "type": "none",
+              "username": "",
+              "password": "",
+              "token": "",
+              "prefix": "",
+              "apiKey": "",
+              "apiValue": "",
+              "apiIn": ""
+            },
+            "settings": {},
+            "scripts": {
+              "preRequest": "",
+              "test": ""
+            }
+          },
+          "Examples": [
+            {
+              "Name": "200 OK",
+              "Request": {
+                "id": "",
+                "name": "Health check",
+                "seq": 0,
+                "method": "GET",
+                "url": "{{baseUrl}}/health",
+                "pathParams": [],
+                "query": [],
+                "headers": [],
+                "body": {
+                  "type": "none",
+                  "raw": "",
+                  "language": "",
+                  "formData": null,
+                  "urlEncoded": null,
+                  "binaryPath": ""
+                },
+                "auth": {
+                  "type": "none",
+                  "username": "",
+                  "password": "",
+                  "token": "",
+                  "prefix": "",
+                  "apiKey": "",
+                  "apiValue": "",
+                  "apiIn": ""
+                },
+                "settings": {},
+                "scripts": {
+                  "preRequest": "",
+                  "test": ""
+                }
+              },
+              "StatusCode": 200,
+              "StatusText": "OK",
+              "Headers": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain",
+                  "enabled": true
+                }
+              ],
+              "ContentType": "text/plain",
+              "Kind": "text",
+              "Body": "ok",
+              "Encoding": ""
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "Variables": null,
+  "Warnings": [
+    {
+      "where": "",
+      "message": "The server variable region can be eu, us; it's set to \"eu\"."
+    },
+    {
+      "where": "",
+      "message": "The definition lists 2 servers; baseUrl is set to the first (https://{{region}}.shop.example.com/api/{{version}}). The others: https://staging.shop.example.com/api/v2."
+    },
+    {
+      "where": "orders / Create an order",
+      "message": "Callbacks aren't imported: orderShipped."
+    },
+    {
+      "where": "",
+      "message": "1 operation has several tags. Each is in the folder of its first tag."
+    },
+    {
+      "where": "",
+      "message": "Path parameters that are only part of a path segment are written as {{variables}}: name. Define them before sending."
+    },
+    {
+      "where": "",
+      "message": "References to other files or URLs weren't followed (Pakpos never fetches them): common.yaml#/components/responses/NotFound. What they describe is left out."
+    }
+  ]
+}

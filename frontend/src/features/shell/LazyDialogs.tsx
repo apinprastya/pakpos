@@ -3,7 +3,7 @@ import { useCodeDialogsStore } from "@/stores/codeDialogs";
 import { useCookiesStore } from "@/stores/cookies";
 import { useHistoryCompareStore } from "@/stores/historyCompare";
 import { usePaletteStore } from "@/stores/palette";
-import { usePostmanImportStore } from "@/stores/postmanImport";
+import { useImportStore } from "@/stores/importDialog";
 import { useSettingsStore } from "@/stores/settings";
 import { useUpdateStore } from "@/stores/update";
 import {
@@ -11,7 +11,7 @@ import {
   loadCompare,
   loadCookies,
   loadImportCurl,
-  loadImportPostman,
+  loadImport,
   loadPalette,
   loadSettings,
   loadUpdate,
@@ -23,7 +23,7 @@ import {
 // startup bundle.
 const SettingsDialog = lazy(() => loadSettings().then((m) => ({ default: m.SettingsDialog })));
 const ImportCurlDialog = lazy(() => loadImportCurl().then((m) => ({ default: m.ImportCurlDialog })));
-const ImportPostmanDialog = lazy(() => loadImportPostman().then((m) => ({ default: m.ImportPostmanDialog })));
+const ImportDialog = lazy(() => loadImport().then((m) => ({ default: m.ImportDialog })));
 const CodeDialog = lazy(() => loadCode().then((m) => ({ default: m.CodeDialog })));
 const CommandPalette = lazy(() => loadPalette().then((m) => ({ default: m.CommandPalette })));
 const UpdateDialog = lazy(() => loadUpdate().then((m) => ({ default: m.UpdateDialog })));
@@ -43,7 +43,7 @@ export function MountWhenOpened({ open, children }: { open: boolean; children: R
 export function LazyDialogs() {
   const settings = useSettingsStore((s) => s.dialogOpen);
   const importCurl = useCodeDialogsStore((s) => s.importOpen);
-  const importPostman = usePostmanImportStore((s) => s.open);
+  const importDialog = useImportStore((s) => s.open);
   const code = useCodeDialogsStore((s) => !!s.codeTabId);
   const palette = usePaletteStore((s) => s.open);
   const update = useUpdateStore((s) => s.dialogOpen);
@@ -59,8 +59,8 @@ export function LazyDialogs() {
       <MountWhenOpened open={importCurl}>
         <ImportCurlDialog />
       </MountWhenOpened>
-      <MountWhenOpened open={importPostman}>
-        <ImportPostmanDialog />
+      <MountWhenOpened open={importDialog}>
+        <ImportDialog />
       </MountWhenOpened>
       <MountWhenOpened open={code}>
         <CodeDialog />

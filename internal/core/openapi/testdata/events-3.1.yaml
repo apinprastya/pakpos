@@ -1,0 +1,138 @@
+openapi: 3.1.0
+info:
+  title: Events API
+  version: 1.0.0
+servers:
+  - url: https://events.example.com
+security:
+  - oauth: [events:read]
+webhooks:
+  newEvent:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema: {type: object}
+      responses:
+        '200': {description: ok}
+paths:
+  /events:
+    $ref: '#/components/pathItems/Events'
+  /events/{id}:
+    get:
+      summary: Get an event
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: [string, "null"]
+            examples: [evt_1]
+      responses:
+        '200':
+          description: The event
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+                examples:
+                  - {id: evt_1, kind: created, at: [1, 2]}
+  /admin:
+    get:
+      summary: Admin
+      security:
+        - oidc: []
+      responses:
+        '200': {description: ok}
+  /mtls:
+    get:
+      summary: Machine to machine
+      security:
+        - mtls: []
+      responses:
+        '200': {description: ok}
+  /writer:
+    post:
+      summary: Write events
+      security:
+        - oauth: [events:write]
+      requestBody:
+        content:
+          text/csv:
+            schema: {type: string}
+            examples:
+              remote:
+                externalValue: https://example.com/events.csv
+      responses:
+        '202': {description: Accepted}
+  /legacy:
+    get:
+      summary: Legacy
+      security:
+        - digest: []
+          apiKeyCookie: []
+      responses:
+        '2XX':
+          description: Fine
+          content:
+            application/json:
+              schema: {type: boolean}
+components:
+  pathItems:
+    Events:
+      get:
+        summary: List events
+        parameters:
+          - name: kinds
+            in: query
+            schema:
+              type: array
+              items: {type: string, const: created}
+        responses:
+          '200':
+            description: Events
+            content:
+              application/json:
+                schema:
+                  type: object
+                  properties:
+                    data:
+                      type: array
+                      items: {$ref: '#/components/schemas/Event'}
+                    next: {type: [string, "null"]}
+  schemas:
+    Event:
+      type: object
+      properties:
+        id: {type: string}
+        kind: {type: string, enum: [created, deleted]}
+        at:
+          type: array
+          prefixItems:
+            - {type: integer}
+            - {type: integer}
+  securitySchemes:
+    oauth:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: /oauth/token
+          scopes:
+            events:read: Read events
+            events:write: Write events
+        authorizationCode:
+          authorizationUrl: https://auth.example.com/authorize
+          tokenUrl: https://auth.example.com/token
+          scopes: {}
+    oidc:
+      type: openIdConnect
+      openIdConnectUrl: https://auth.example.com/.well-known/openid-configuration
+    mtls:
+      type: mutualTLS
+    digest:
+      type: http
+      scheme: digest
+    apiKeyCookie:
+      type: apiKey
+      in: cookie
+      name: SESSION
