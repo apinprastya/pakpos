@@ -1,0 +1,546 @@
+{
+  "Kind": "collection",
+  "Name": "Events API (v1.0.0)",
+  "Source": "openapi",
+  "Version": "OpenAPI 3.1.0",
+  "Servers": 1,
+  "Environments": null,
+  "Collection": {
+    "Auth": {
+      "type": "oauth2",
+      "username": "",
+      "password": "",
+      "token": "",
+      "prefix": "",
+      "apiKey": "",
+      "apiValue": "",
+      "apiIn": "",
+      "oauth2": {
+        "grant": "authorization_code",
+        "authUrl": "https://auth.example.com/authorize",
+        "tokenUrl": "https://auth.example.com/token",
+        "redirectUrl": "",
+        "clientId": "{{oauthClientId}}",
+        "clientSecret": "{{oauthClientSecret}}",
+        "clientAuth": "",
+        "scope": "events:read",
+        "username": "",
+        "password": "",
+        "disablePkce": false,
+        "pkceMethod": "",
+        "placement": "",
+        "headerPrefix": "",
+        "queryParam": "",
+        "disableAutoRefresh": false,
+        "extraParams": null
+      }
+    },
+    "Headers": [],
+    "Variables": [
+      {
+        "key": "baseUrl",
+        "value": "https://events.example.com",
+        "enabled": true,
+        "secret": false
+      },
+      {
+        "key": "oauthClientId",
+        "value": "",
+        "enabled": true,
+        "secret": false
+      },
+      {
+        "key": "oauthClientSecret",
+        "value": "",
+        "enabled": true,
+        "secret": true
+      },
+      {
+        "key": "digestUsername",
+        "value": "",
+        "enabled": true,
+        "secret": false
+      },
+      {
+        "key": "digestPassword",
+        "value": "",
+        "enabled": true,
+        "secret": true
+      }
+    ],
+    "Scripts": {
+      "preRequest": "",
+      "test": ""
+    },
+    "Items": [
+      {
+        "Folder": null,
+        "Request": {
+          "Request": {
+            "id": "",
+            "name": "List events",
+            "seq": 0,
+            "method": "GET",
+            "url": "{{baseUrl}}/events",
+            "pathParams": [],
+            "query": [
+              {
+                "key": "kinds",
+                "value": "created",
+                "enabled": false
+              }
+            ],
+            "headers": [],
+            "body": {
+              "type": "none",
+              "raw": "",
+              "language": "",
+              "formData": null,
+              "urlEncoded": null,
+              "binaryPath": ""
+            },
+            "auth": {
+              "type": "inherit",
+              "username": "",
+              "password": "",
+              "token": "",
+              "prefix": "",
+              "apiKey": "",
+              "apiValue": "",
+              "apiIn": ""
+            },
+            "settings": {},
+            "scripts": {
+              "preRequest": "",
+              "test": ""
+            }
+          },
+          "Examples": [
+            {
+              "Name": "200 Events",
+              "Request": {
+                "id": "",
+                "name": "List events",
+                "seq": 0,
+                "method": "GET",
+                "url": "{{baseUrl}}/events",
+                "pathParams": [],
+                "query": [
+                  {
+                    "key": "kinds",
+                    "value": "created",
+                    "enabled": false
+                  }
+                ],
+                "headers": [],
+                "body": {
+                  "type": "none",
+                  "raw": "",
+                  "language": "",
+                  "formData": null,
+                  "urlEncoded": null,
+                  "binaryPath": ""
+                },
+                "auth": {
+                  "type": "inherit",
+                  "username": "",
+                  "password": "",
+                  "token": "",
+                  "prefix": "",
+                  "apiKey": "",
+                  "apiValue": "",
+                  "apiIn": ""
+                },
+                "settings": {},
+                "scripts": {
+                  "preRequest": "",
+                  "test": ""
+                }
+              },
+              "StatusCode": 200,
+              "StatusText": "OK",
+              "Headers": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "enabled": true
+                }
+              ],
+              "ContentType": "application/json",
+              "Kind": "json",
+              "Body": "{\n  \"data\": [\n    {\n      \"id\": \"string\",\n      \"kind\": \"created\",\n      \"at\": [\n        0,\n        0\n      ]\n    }\n  ],\n  \"next\": \"string\"\n}",
+              "Encoding": ""
+            }
+          ]
+        }
+      },
+      {
+        "Folder": null,
+        "Request": {
+          "Request": {
+            "id": "",
+            "name": "Get an event",
+            "seq": 0,
+            "method": "GET",
+            "url": "{{baseUrl}}/events/:id",
+            "pathParams": [
+              {
+                "key": "id",
+                "value": "evt_1",
+                "enabled": true
+              }
+            ],
+            "query": [],
+            "headers": [],
+            "body": {
+              "type": "none",
+              "raw": "",
+              "language": "",
+              "formData": null,
+              "urlEncoded": null,
+              "binaryPath": ""
+            },
+            "auth": {
+              "type": "inherit",
+              "username": "",
+              "password": "",
+              "token": "",
+              "prefix": "",
+              "apiKey": "",
+              "apiValue": "",
+              "apiIn": ""
+            },
+            "settings": {},
+            "scripts": {
+              "preRequest": "",
+              "test": ""
+            }
+          },
+          "Examples": [
+            {
+              "Name": "200 The event",
+              "Request": {
+                "id": "",
+                "name": "Get an event",
+                "seq": 0,
+                "method": "GET",
+                "url": "{{baseUrl}}/events/:id",
+                "pathParams": [
+                  {
+                    "key": "id",
+                    "value": "evt_1",
+                    "enabled": true
+                  }
+                ],
+                "query": [],
+                "headers": [],
+                "body": {
+                  "type": "none",
+                  "raw": "",
+                  "language": "",
+                  "formData": null,
+                  "urlEncoded": null,
+                  "binaryPath": ""
+                },
+                "auth": {
+                  "type": "inherit",
+                  "username": "",
+                  "password": "",
+                  "token": "",
+                  "prefix": "",
+                  "apiKey": "",
+                  "apiValue": "",
+                  "apiIn": ""
+                },
+                "settings": {},
+                "scripts": {
+                  "preRequest": "",
+                  "test": ""
+                }
+              },
+              "StatusCode": 200,
+              "StatusText": "OK",
+              "Headers": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "enabled": true
+                }
+              ],
+              "ContentType": "application/json",
+              "Kind": "json",
+              "Body": "{\n  \"id\": \"evt_1\",\n  \"kind\": \"created\",\n  \"at\": [\n    1,\n    2\n  ]\n}",
+              "Encoding": ""
+            }
+          ]
+        }
+      },
+      {
+        "Folder": null,
+        "Request": {
+          "Request": {
+            "id": "",
+            "name": "Admin",
+            "seq": 0,
+            "method": "GET",
+            "url": "{{baseUrl}}/admin",
+            "pathParams": [],
+            "query": [],
+            "headers": [],
+            "body": {
+              "type": "none",
+              "raw": "",
+              "language": "",
+              "formData": null,
+              "urlEncoded": null,
+              "binaryPath": ""
+            },
+            "auth": {
+              "type": "none",
+              "username": "",
+              "password": "",
+              "token": "",
+              "prefix": "",
+              "apiKey": "",
+              "apiValue": "",
+              "apiIn": ""
+            },
+            "settings": {},
+            "scripts": {
+              "preRequest": "",
+              "test": ""
+            }
+          },
+          "Examples": []
+        }
+      },
+      {
+        "Folder": null,
+        "Request": {
+          "Request": {
+            "id": "",
+            "name": "Machine to machine",
+            "seq": 0,
+            "method": "GET",
+            "url": "{{baseUrl}}/mtls",
+            "pathParams": [],
+            "query": [],
+            "headers": [],
+            "body": {
+              "type": "none",
+              "raw": "",
+              "language": "",
+              "formData": null,
+              "urlEncoded": null,
+              "binaryPath": ""
+            },
+            "auth": {
+              "type": "none",
+              "username": "",
+              "password": "",
+              "token": "",
+              "prefix": "",
+              "apiKey": "",
+              "apiValue": "",
+              "apiIn": ""
+            },
+            "settings": {},
+            "scripts": {
+              "preRequest": "",
+              "test": ""
+            }
+          },
+          "Examples": []
+        }
+      },
+      {
+        "Folder": null,
+        "Request": {
+          "Request": {
+            "id": "",
+            "name": "Write events",
+            "seq": 0,
+            "method": "POST",
+            "url": "{{baseUrl}}/writer",
+            "pathParams": [],
+            "query": [],
+            "headers": [
+              {
+                "key": "Content-Type",
+                "value": "text/csv",
+                "enabled": true
+              }
+            ],
+            "body": {
+              "type": "raw",
+              "raw": "string",
+              "language": "text",
+              "formData": null,
+              "urlEncoded": null,
+              "binaryPath": ""
+            },
+            "auth": {
+              "type": "oauth2",
+              "username": "",
+              "password": "",
+              "token": "",
+              "prefix": "",
+              "apiKey": "",
+              "apiValue": "",
+              "apiIn": "",
+              "oauth2": {
+                "grant": "authorization_code",
+                "authUrl": "https://auth.example.com/authorize",
+                "tokenUrl": "https://auth.example.com/token",
+                "redirectUrl": "",
+                "clientId": "{{oauthClientId}}",
+                "clientSecret": "{{oauthClientSecret}}",
+                "clientAuth": "",
+                "scope": "events:write",
+                "username": "",
+                "password": "",
+                "disablePkce": false,
+                "pkceMethod": "",
+                "placement": "",
+                "headerPrefix": "",
+                "queryParam": "",
+                "disableAutoRefresh": false,
+                "extraParams": null
+              }
+            },
+            "settings": {},
+            "scripts": {
+              "preRequest": "",
+              "test": ""
+            }
+          },
+          "Examples": []
+        }
+      },
+      {
+        "Folder": null,
+        "Request": {
+          "Request": {
+            "id": "",
+            "name": "Legacy",
+            "seq": 0,
+            "method": "GET",
+            "url": "{{baseUrl}}/legacy",
+            "pathParams": [],
+            "query": [],
+            "headers": [],
+            "body": {
+              "type": "none",
+              "raw": "",
+              "language": "",
+              "formData": null,
+              "urlEncoded": null,
+              "binaryPath": ""
+            },
+            "auth": {
+              "type": "digest",
+              "username": "",
+              "password": "",
+              "token": "",
+              "prefix": "",
+              "apiKey": "",
+              "apiValue": "",
+              "apiIn": "",
+              "digest": {
+                "username": "{{digestUsername}}",
+                "password": "{{digestPassword}}",
+                "algorithm": "",
+                "qop": ""
+              }
+            },
+            "settings": {},
+            "scripts": {
+              "preRequest": "",
+              "test": ""
+            }
+          },
+          "Examples": [
+            {
+              "Name": "2XX Fine",
+              "Request": {
+                "id": "",
+                "name": "Legacy",
+                "seq": 0,
+                "method": "GET",
+                "url": "{{baseUrl}}/legacy",
+                "pathParams": [],
+                "query": [],
+                "headers": [],
+                "body": {
+                  "type": "none",
+                  "raw": "",
+                  "language": "",
+                  "formData": null,
+                  "urlEncoded": null,
+                  "binaryPath": ""
+                },
+                "auth": {
+                  "type": "digest",
+                  "username": "",
+                  "password": "",
+                  "token": "",
+                  "prefix": "",
+                  "apiKey": "",
+                  "apiValue": "",
+                  "apiIn": "",
+                  "digest": {
+                    "username": "{{digestUsername}}",
+                    "password": "{{digestPassword}}",
+                    "algorithm": "",
+                    "qop": ""
+                  }
+                },
+                "settings": {},
+                "scripts": {
+                  "preRequest": "",
+                  "test": ""
+                }
+              },
+              "StatusCode": 200,
+              "StatusText": "OK",
+              "Headers": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json",
+                  "enabled": true
+                }
+              ],
+              "ContentType": "application/json",
+              "Kind": "json",
+              "Body": "true",
+              "Encoding": ""
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "Variables": null,
+  "Warnings": [
+    {
+      "where": "Admin",
+      "message": "OpenID Connect isn't set up automatically. Choose OAuth 2.0 in the Auth tab and copy the URLs from https://auth.example.com/.well-known/openid-configuration."
+    },
+    {
+      "where": "Machine to machine",
+      "message": "The API uses client certificates (mutual TLS). Add yours in Settings → Network."
+    },
+    {
+      "where": "Write events",
+      "message": "The example at https://example.com/events.csv is in another file and wasn't imported."
+    },
+    {
+      "where": "Legacy",
+      "message": "Needs several security schemes together (digest and apiKeyCookie); only digest is set up."
+    },
+    {
+      "where": "",
+      "message": "The definition describes 1 webhook the API sends (newEvent). Webhooks aren't imported; the Webhooks view can receive them."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+openapi: 3.2.0
+info:
+  title: Library
+servers:
+  - url: /api
+tags:
+  - name: books
+    summary: Books
+  - name: loans
+    summary: Loans
+    parent: books
+  - name: loop-a
+    parent: loop-b
+  - name: loop-b
+    parent: loop-a
+security:
+  - device: []
+paths:
+  /books:
+    query:
+      tags: [books]
+      summary: Search books
+      parameters:
+        - name: q
+          in: querystring
+          content:
+            application/x-www-form-urlencoded:
+              example: title=dune&author=herbert
+      responses:
+        '200': {description: ok}
+    additionalOperations:
+      LINK:
+        tags: [books]
+        summary: Link books
+        responses:
+          '204': {description: linked}
+  /loans:
+    get:
+      tags: [loans]
+      operationId: listLoans
+      security:
+        - basicAuth: []
+      responses:
+        '200': {description: ok}
+  /loops:
+    get:
+      tags: [loop-a]
+      responses:
+        '200': {description: ok}
+  /unknown:
+    get:
+      security:
+        - nothere: []
+      responses:
+        '200': {description: ok}
+components:
+  securitySchemes:
+    device:
+      type: oauth2
+      flows:
+        deviceAuthorization:
+          deviceAuthorizationUrl: https://auth.example.com/device
+          tokenUrl: https://auth.example.com/token
+          scopes: {}
+    basicAuth:
+      type: http
+      scheme: basic

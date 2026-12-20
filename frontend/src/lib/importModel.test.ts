@@ -13,6 +13,10 @@ describe("normalizeImportSummary", () => {
     expect(normalizeImportSummary(null)).toEqual({
       kind: "collection",
       name: "",
+      source: "postman",
+      version: "",
+      servers: 0,
+      environments: [],
       folders: 0,
       requests: 0,
       examples: 0,
@@ -40,6 +44,14 @@ describe("normalizeImportSummary", () => {
       { where: "", message: "" },
     ]);
     expect(normalizeImportSummary({ kind: "weird" }).kind).toBe("collection");
+    expect(normalizeImportSummary({ source: "openapi", version: "OpenAPI 3.1.0", servers: 2 })).toMatchObject(
+      {
+        source: "openapi",
+        version: "OpenAPI 3.1.0",
+        servers: 2,
+      },
+    );
+    expect(normalizeImportSummary({ source: "other" }).source).toBe("postman");
   });
 
   it("adds the id for a result", () => {
@@ -54,6 +66,7 @@ describe("normalizeImportSummary", () => {
 describe("describeImport", () => {
   it.each([
     [summary({ requests: 1 }), "1 request"],
+    [summary({ requests: 4, environments: ["A · Prod", "A · Dev"] }), "4 requests, 2 environments"],
     [summary({ requests: 12, folders: 3, examples: 4 }), "12 requests in 3 folders, 4 examples"],
     [
       summary({ requests: 2, folders: 1, examples: 1, variables: 5, secrets: 2 }),

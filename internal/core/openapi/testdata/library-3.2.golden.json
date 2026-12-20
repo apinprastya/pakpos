@@ -1,0 +1,337 @@
+{
+  "Kind": "collection",
+  "Name": "Library",
+  "Source": "openapi",
+  "Version": "OpenAPI 3.2.0",
+  "Servers": 1,
+  "Environments": null,
+  "Collection": {
+    "Auth": {
+      "type": "none",
+      "username": "",
+      "password": "",
+      "token": "",
+      "prefix": "",
+      "apiKey": "",
+      "apiValue": "",
+      "apiIn": ""
+    },
+    "Headers": [],
+    "Variables": [
+      {
+        "key": "baseUrl",
+        "value": "/api",
+        "enabled": true,
+        "secret": false
+      },
+      {
+        "key": "basicAuthUsername",
+        "value": "",
+        "enabled": true,
+        "secret": false
+      },
+      {
+        "key": "basicAuthPassword",
+        "value": "",
+        "enabled": true,
+        "secret": true
+      }
+    ],
+    "Scripts": {
+      "preRequest": "",
+      "test": ""
+    },
+    "Items": [
+      {
+        "Folder": {
+          "Name": "Books",
+          "Auth": {
+            "type": "inherit",
+            "username": "",
+            "password": "",
+            "token": "",
+            "prefix": "",
+            "apiKey": "",
+            "apiValue": "",
+            "apiIn": ""
+          },
+          "Headers": null,
+          "Scripts": {
+            "preRequest": "",
+            "test": ""
+          },
+          "Items": [
+            {
+              "Folder": {
+                "Name": "Loans",
+                "Auth": {
+                  "type": "inherit",
+                  "username": "",
+                  "password": "",
+                  "token": "",
+                  "prefix": "",
+                  "apiKey": "",
+                  "apiValue": "",
+                  "apiIn": ""
+                },
+                "Headers": null,
+                "Scripts": {
+                  "preRequest": "",
+                  "test": ""
+                },
+                "Items": [
+                  {
+                    "Folder": null,
+                    "Request": {
+                      "Request": {
+                        "id": "",
+                        "name": "listLoans",
+                        "seq": 0,
+                        "method": "GET",
+                        "url": "{{baseUrl}}/loans",
+                        "pathParams": [],
+                        "query": [],
+                        "headers": [],
+                        "body": {
+                          "type": "none",
+                          "raw": "",
+                          "language": "",
+                          "formData": null,
+                          "urlEncoded": null,
+                          "binaryPath": ""
+                        },
+                        "auth": {
+                          "type": "basic",
+                          "username": "{{basicAuthUsername}}",
+                          "password": "{{basicAuthPassword}}",
+                          "token": "",
+                          "prefix": "",
+                          "apiKey": "",
+                          "apiValue": "",
+                          "apiIn": ""
+                        },
+                        "settings": {},
+                        "scripts": {
+                          "preRequest": "",
+                          "test": ""
+                        }
+                      },
+                      "Examples": []
+                    }
+                  }
+                ]
+              },
+              "Request": null
+            },
+            {
+              "Folder": null,
+              "Request": {
+                "Request": {
+                  "id": "",
+                  "name": "Search books",
+                  "seq": 0,
+                  "method": "QUERY",
+                  "url": "{{baseUrl}}/books?title=dune\u0026author=herbert",
+                  "pathParams": [],
+                  "query": [
+                    {
+                      "key": "title",
+                      "value": "dune",
+                      "enabled": true
+                    },
+                    {
+                      "key": "author",
+                      "value": "herbert",
+                      "enabled": true
+                    }
+                  ],
+                  "headers": [],
+                  "body": {
+                    "type": "none",
+                    "raw": "",
+                    "language": "",
+                    "formData": null,
+                    "urlEncoded": null,
+                    "binaryPath": ""
+                  },
+                  "auth": {
+                    "type": "inherit",
+                    "username": "",
+                    "password": "",
+                    "token": "",
+                    "prefix": "",
+                    "apiKey": "",
+                    "apiValue": "",
+                    "apiIn": ""
+                  },
+                  "settings": {},
+                  "scripts": {
+                    "preRequest": "",
+                    "test": ""
+                  }
+                },
+                "Examples": []
+              }
+            },
+            {
+              "Folder": null,
+              "Request": {
+                "Request": {
+                  "id": "",
+                  "name": "Link books",
+                  "seq": 0,
+                  "method": "LINK",
+                  "url": "{{baseUrl}}/books",
+                  "pathParams": [],
+                  "query": [],
+                  "headers": [],
+                  "body": {
+                    "type": "none",
+                    "raw": "",
+                    "language": "",
+                    "formData": null,
+                    "urlEncoded": null,
+                    "binaryPath": ""
+                  },
+                  "auth": {
+                    "type": "inherit",
+                    "username": "",
+                    "password": "",
+                    "token": "",
+                    "prefix": "",
+                    "apiKey": "",
+                    "apiValue": "",
+                    "apiIn": ""
+                  },
+                  "settings": {},
+                  "scripts": {
+                    "preRequest": "",
+                    "test": ""
+                  }
+                },
+                "Examples": []
+              }
+            }
+          ]
+        },
+        "Request": null
+      },
+      {
+        "Folder": {
+          "Name": "loop-a",
+          "Auth": {
+            "type": "inherit",
+            "username": "",
+            "password": "",
+            "token": "",
+            "prefix": "",
+            "apiKey": "",
+            "apiValue": "",
+            "apiIn": ""
+          },
+          "Headers": null,
+          "Scripts": {
+            "preRequest": "",
+            "test": ""
+          },
+          "Items": [
+            {
+              "Folder": null,
+              "Request": {
+                "Request": {
+                  "id": "",
+                  "name": "GET /loops",
+                  "seq": 0,
+                  "method": "GET",
+                  "url": "{{baseUrl}}/loops",
+                  "pathParams": [],
+                  "query": [],
+                  "headers": [],
+                  "body": {
+                    "type": "none",
+                    "raw": "",
+                    "language": "",
+                    "formData": null,
+                    "urlEncoded": null,
+                    "binaryPath": ""
+                  },
+                  "auth": {
+                    "type": "inherit",
+                    "username": "",
+                    "password": "",
+                    "token": "",
+                    "prefix": "",
+                    "apiKey": "",
+                    "apiValue": "",
+                    "apiIn": ""
+                  },
+                  "settings": {},
+                  "scripts": {
+                    "preRequest": "",
+                    "test": ""
+                  }
+                },
+                "Examples": []
+              }
+            }
+          ]
+        },
+        "Request": null
+      },
+      {
+        "Folder": null,
+        "Request": {
+          "Request": {
+            "id": "",
+            "name": "GET /unknown",
+            "seq": 0,
+            "method": "GET",
+            "url": "{{baseUrl}}/unknown",
+            "pathParams": [],
+            "query": [],
+            "headers": [],
+            "body": {
+              "type": "none",
+              "raw": "",
+              "language": "",
+              "formData": null,
+              "urlEncoded": null,
+              "binaryPath": ""
+            },
+            "auth": {
+              "type": "none",
+              "username": "",
+              "password": "",
+              "token": "",
+              "prefix": "",
+              "apiKey": "",
+              "apiValue": "",
+              "apiIn": ""
+            },
+            "settings": {},
+            "scripts": {
+              "preRequest": "",
+              "test": ""
+            }
+          },
+          "Examples": []
+        }
+      }
+    ]
+  },
+  "Variables": null,
+  "Warnings": [
+    {
+      "where": "",
+      "message": "The server URL \"/api\" is relative. Set baseUrl to the API's full address before sending."
+    },
+    {
+      "where": "",
+      "message": "The OAuth 2.0 device authorization flow isn't supported, so no auth was set."
+    },
+    {
+      "where": "GET /unknown",
+      "message": "The security scheme \"nothere\" isn't defined, so no auth was set."
+    }
+  ]
+}

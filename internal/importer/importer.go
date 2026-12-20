@@ -1,10 +1,12 @@
-// Package importer writes files converted from other tools (Postman) into
+// Package importer writes files converted from other tools (Postman,
+// OpenAPI) into
 // an open workspace. Workspace writes go through fsstore and secrets
 // through the pipeline session, so secret values reach the secret store
 // (and its index), never a workspace file. It has no Wails code.
 package importer
 
 import (
+	"errors"
 	"fmt"
 	"strings"
 
@@ -19,6 +21,14 @@ import (
 type Summary struct {
 	Kind postman.Kind `json:"kind"`
 	Name string       `json:"name"`
+	// Source is "postman" or "openapi"; Version describes the format
+	// ("Collection v2.1", "OpenAPI 3.1.0"), "" when unknown.
+	Source  string `json:"source"`
+	Version string `json:"version"`
+	// Servers counts an OpenAPI definition's servers (0 otherwise).
+	Servers int `json:"servers"`
+	// Environments names the environments created with the collection.
+	Environments []string `json:"environments"`
 	// Folders, Requests and Examples are counted for a collection.
 	Folders  int `json:"folders"`
 	Requests int `json:"requests"`
@@ -44,9 +54,15 @@ type Result struct {
 
 // Summarize counts what f adds to ws.
 func Summarize(f postman.File, ws *fsstore.Workspace) Summary {
-	s := Summary{Kind: f.Kind, Name: f.Name, Replaced: []string{}, Warnings: f.Warnings}
+	s := Summary{
+		Kind: f.Kind, Name: f.Name, Source: f.Source, Version: f.Version, Servers: f.Servers,
+		Environments: []string{}, Replaced: []string{}, Warnings: f.Warnings,
+	}
 	if s.Warnings == nil {
 		s.Warnings = []postman.Warning{}
+	}
+	for _, e := range f.Environments {
+		s.Environments = append(s.Environments, e.Name)
 	}
 	vs := f.Variables
 	if f.Collection != nil {
@@ -119,6 +135,7 @@ func writeCollection(sess *pipeline.Session, f postman.File) (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("create collection %q: %w", f.Name, err)
 	}
+	var envs []string
 	err = func() error {
 		scripts := pc.Scripts
 		if _, err := sess.SaveCollection(col.ID, fsstore.CollectionSettings{
@@ -129,15 +146,35 @@ func writeCollection(sess *pipeline.Session, f postman.File) (string, error) {
 		if err := storeSecrets(sess, pipeline.ScopeRef{Kind: vars.ScopeCollection, ID: col.ID}, pc.Variables); err != nil {
 			return err
 		}
-		return writeItems(ws, col.ID, pc.Items)
+		if err := writeItems(ws, col.ID, pc.Items); err != nil {
+			return err
+		}
+		for _, e := range f.Environments {
+			id, err := writeEnvironment(sess, postman.File{Kind: postman.KindEnvironment, Name: e.Name, Variables: e.Variables})
+			if err != nil {
+				return err
+			}
+			envs = append(envs, id)
+		}
+		return nil
 	}()
 	if err != nil {
-		if derr := sess.DeleteCollection(col.ID); derr != nil {
+		if derr := rollback(sess, col.ID, envs); derr != nil {
 			return "", fmt.Errorf("%w (and removing the partial import failed: %v)", err, derr)
 		}
 		return "", err
 	}
 	return col.ID, nil
+}
+
+// rollback removes a failed collection import and the environments
+// already created with it.
+func rollback(sess *pipeline.Session, colID string, envs []string) error {
+	errs := []error{sess.DeleteCollection(colID)}
+	for _, id := range envs {
+		errs = append(errs, sess.DeleteEnvironment(id))
+	}
+	return errors.Join(errs...)
 }
 
 func writeItems(ws *fsstore.Workspace, parentID string, items []postman.Item) error {

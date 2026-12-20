@@ -13,8 +13,8 @@ import {
 import { api } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { describeImport, importTarget, type ImportSummary, type ImportWarning } from "@/lib/importModel";
-import { usePostmanImportStore } from "@/stores/postmanImport";
-import { importPostmanFile } from "./actions";
+import { useImportStore } from "@/stores/importDialog";
+import { importFile } from "./actions";
 
 type Step =
   | { state: "choose" }
@@ -22,11 +22,14 @@ type Step =
   | { state: "error"; path: string; message: string }
   | { state: "preview"; path: string; summary: ImportSummary; importing: boolean; importError?: string };
 
-/** "Import from Postman": choose an exported file, check what it adds, import it. */
-export function ImportPostmanDialog() {
-  const open = usePostmanImportStore((s) => s.open);
+/**
+ * "Import": choose a Postman export or an OpenAPI (Swagger) definition, check
+ * what it adds, import it. Go detects the format from the file's content.
+ */
+export function ImportDialog() {
+  const open = useImportStore((s) => s.open);
   return (
-    <Dialog open={open} onOpenChange={(o) => !o && usePostmanImportStore.getState().close()}>
+    <Dialog open={open} onOpenChange={(o) => !o && useImportStore.getState().close()}>
       {open && <ImportBody />}
     </Dialog>
   );
@@ -40,25 +43,26 @@ function ImportBody() {
   const [step, setStep] = useState<Step>({ state: "choose" });
   // Bumped on every pick, so choosing the same file again reads it again.
   const [pick, setPick] = useState(0);
-  const guessSecrets = usePostmanImportStore((s) => s.guessSecrets);
+  const guessSecrets = useImportStore((s) => s.guessSecrets);
+  const serverEnvironments = useImportStore((s) => s.serverEnvironments);
   const path = step.state === "choose" ? "" : step.path;
 
-  // Preview the chosen file, again whenever the secrets option changes.
+  // Preview the chosen file, again whenever an option changes.
   useEffect(() => {
     if (!path) return;
     let current = true;
-    api.previewPostman(path, { guessSecrets }).then(
+    api.previewImport(path, { guessSecrets, serverEnvironments }).then(
       (summary) => current && setStep({ state: "preview", path, summary, importing: false }),
       (e: unknown) => current && setStep({ state: "error", path, message: errorMessage(e) }),
     );
     return () => {
       current = false;
     };
-  }, [path, guessSecrets, pick]);
+  }, [path, guessSecrets, serverEnvironments, pick]);
 
   const choose = useCallback(async () => {
     try {
-      const picked = await api.pickPostmanFile();
+      const picked = await api.pickImportFile();
       if (!picked) return;
       setStep({ state: "loading", path: picked });
       setPick((n) => n + 1);
@@ -72,8 +76,8 @@ function ImportBody() {
     const { summary } = step;
     setStep({ ...step, importing: true, importError: undefined });
     try {
-      const res = await importPostmanFile(path, { guessSecrets }, summary);
-      if (res) usePostmanImportStore.getState().close();
+      const res = await importFile(path, { guessSecrets, serverEnvironments }, summary);
+      if (res) useImportStore.getState().close();
       else setStep({ ...step, importing: false });
     } catch (e) {
       setStep({ ...step, importing: false, importError: errorMessage(e) });
@@ -84,10 +88,10 @@ function ImportBody() {
   return (
     <DialogContent className="sm:max-w-xl">
       <DialogHeader>
-        <DialogTitle>Import from Postman</DialogTitle>
+        <DialogTitle>Import</DialogTitle>
         <DialogDescription>
-          In Postman, export a collection (as Collection v2.1), an environment or your globals to a JSON file,
-          then choose that file here.
+          Choose an OpenAPI or Swagger definition (JSON or YAML), or a file exported from Postman: a
+          collection (as Collection v2.1), an environment or your globals.
         </DialogDescription>
       </DialogHeader>
 
@@ -120,14 +124,16 @@ function ImportBody() {
         <Preview
           summary={step.summary}
           guessSecrets={guessSecrets}
+          serverEnvironments={serverEnvironments}
           disabled={step.importing}
-          onGuessSecrets={(on) => usePostmanImportStore.getState().setGuessSecrets(on)}
+          onGuessSecrets={(on) => useImportStore.getState().setGuessSecrets(on)}
+          onServerEnvironments={(on) => useImportStore.getState().setServerEnvironments(on)}
         />
       )}
       {step.state === "preview" && step.importError && <ErrorLine message={step.importError} />}
 
       <DialogFooter>
-        <Button variant="outline" onClick={() => usePostmanImportStore.getState().close()}>
+        <Button variant="outline" onClick={() => useImportStore.getState().close()}>
           Cancel
         </Button>
         <Button disabled={step.state !== "preview" || importing} onClick={() => void doImport()}>
@@ -150,19 +156,31 @@ function ErrorLine({ message }: { message: string }) {
 function Preview({
   summary,
   guessSecrets,
+  serverEnvironments,
   disabled,
   onGuessSecrets,
+  onServerEnvironments,
 }: {
   summary: ImportSummary;
   guessSecrets: boolean;
+  serverEnvironments: boolean;
   disabled: boolean;
   onGuessSecrets: (on: boolean) => void;
+  onServerEnvironments: (on: boolean) => void;
 }) {
+  const openapi = summary.source === "openapi";
   return (
     <section aria-label="Preview" aria-live="polite" className="min-w-0 space-y-3 text-xs">
       <div className="space-y-0.5">
         <p className="font-medium">{importTarget(summary)}</p>
+        {summary.version && <p className="text-muted-foreground">From {summary.version}</p>}
         <p className="text-muted-foreground">{describeImport(summary)}</p>
+        {summary.environments.length > 0 && (
+          <p className="text-muted-foreground">
+            New {summary.environments.length === 1 ? "environment" : "environments"}:{" "}
+            <span className="text-foreground">{summary.environments.join(", ")}</span>
+          </p>
+        )}
         {summary.replaced.length > 0 && (
           <p className="text-muted-foreground">
             Replaces {summary.replaced.length === 1 ? "an existing global" : "existing globals"}:{" "}
@@ -170,27 +188,65 @@ function Preview({
           </p>
         )}
       </div>
-      <div className="flex items-start gap-2">
-        <Checkbox
-          id="postman-guess-secrets"
+      {openapi && summary.servers > 1 && (
+        <Option
+          id="import-server-environments"
+          label="Create an environment per server"
+          hint={`The definition lists ${summary.servers} servers. Each becomes an environment with its own baseUrl, so you can switch between them; otherwise baseUrl is the first server.`}
+          checked={serverEnvironments}
+          disabled={disabled}
+          onChange={onServerEnvironments}
+        />
+      )}
+      {!openapi && (
+        <Option
+          id="import-guess-secrets"
+          label="Keep credentials in the secret store"
+          hint="Variables named like token, password or apiKey become secret variables, so their values stay out of workspace files. Postman's secret variables always do."
           checked={guessSecrets}
           disabled={disabled}
-          onCheckedChange={(v) => onGuessSecrets(v === true)}
-          aria-describedby="postman-guess-secrets-hint"
-          className="mt-0.5"
+          onChange={onGuessSecrets}
         />
-        <div>
-          <label htmlFor="postman-guess-secrets" className="font-medium">
-            Keep credentials in the secret store
-          </label>
-          <p id="postman-guess-secrets-hint" className="text-muted-foreground">
-            Variables named like token, password or apiKey become secret variables, so their values stay out
-            of workspace files. Postman&apos;s secret variables always do.
-          </p>
-        </div>
-      </div>
+      )}
       <Warnings warnings={summary.warnings} />
     </section>
+  );
+}
+
+function Option({
+  id,
+  label,
+  hint,
+  checked,
+  disabled,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  hint: string;
+  checked: boolean;
+  disabled: boolean;
+  onChange: (on: boolean) => void;
+}) {
+  return (
+    <div className="flex items-start gap-2">
+      <Checkbox
+        id={id}
+        checked={checked}
+        disabled={disabled}
+        onCheckedChange={(v) => onChange(v === true)}
+        aria-describedby={`${id}-hint`}
+        className="mt-0.5"
+      />
+      <div>
+        <label htmlFor={id} className="font-medium">
+          {label}
+        </label>
+        <p id={`${id}-hint`} className="text-muted-foreground">
+          {hint}
+        </p>
+      </div>
+    </div>
   );
 }
 

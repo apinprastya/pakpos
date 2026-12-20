@@ -9,7 +9,7 @@ import { col, folder, req } from "@/test/fixtures";
 import { activeTab, resetTabs } from "@/test/store";
 import { useLayoutStore } from "@/stores/layout";
 import { useWorkspaceStore } from "@/stores/workspace";
-import { usePostmanImportStore } from "@/stores/postmanImport";
+import { useImportStore } from "@/stores/importDialog";
 
 const ws = { id: "w1", name: "Shop API", path: "/work/shop" };
 const collections = (): CollectionNode[] => [
@@ -398,12 +398,12 @@ describe("sidebar: collections tree", () => {
     expect(create).toHaveBeenCalledTimes(2);
 
     // Both places also offer the Postman import.
-    for (const b of screen.getAllByRole("button", { name: "Import from Postman" })) {
-      usePostmanImportStore.setState({ open: false });
+    for (const b of screen.getAllByRole("button", { name: "Import from Postman or OpenAPI" })) {
+      useImportStore.setState({ open: false });
       await user.click(b);
-      expect(usePostmanImportStore.getState().open).toBe(true);
+      expect(useImportStore.getState().open).toBe(true);
     }
-    expect(screen.getAllByRole("button", { name: "Import from Postman" })).toHaveLength(2);
+    expect(screen.getAllByRole("button", { name: "Import from Postman or OpenAPI" })).toHaveLength(2);
 
     act(() =>
       useWorkspaceStore.setState({

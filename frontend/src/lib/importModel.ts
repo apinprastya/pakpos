@@ -1,29 +1,41 @@
 /**
- * Postman import types (Go `internal/importer`, `core/postman` and
+ * Import types (Go `internal/importer`, `core/postman`, `core/openapi` and
  * `service.ImportService`) and their normalizers.
  */
 
 type Loose<T> = { [K in keyof T]?: T[K] | null };
 /** The binding's shape: `kind` is a TS enum there. */
-type Raw<T> = Omit<Loose<T>, "kind"> & { kind?: string | null };
+type Raw<T> = Omit<Loose<T>, "kind" | "source"> & { kind?: string | null; source?: string | null };
 
 export type ImportKind = "collection" | "environment" | "globals";
+
+/** What the file was read as. */
+export type ImportSource = "postman" | "openapi";
 
 export interface ImportOptions {
   /** Keep variables that look like credentials (token, password, apiKey...) in the secret store. */
   guessSecrets: boolean;
+  /** Create one environment per server of an OpenAPI definition that lists several. */
+  serverEnvironments: boolean;
 }
 
-/** Something that won't work as it did in Postman. `where` names the item, "" for the whole file. */
+/** Something that won't work as it did in the other tool. `where` names the item, "" for the whole file. */
 export interface ImportWarning {
   where: string;
   message: string;
 }
 
-/** What importing a file adds (PreviewPostman) or added (ImportPostman). */
+/** What importing a file adds (`ImportService.Preview`) or added (`Import`). */
 export interface ImportSummary {
   kind: ImportKind;
   name: string;
+  source: ImportSource;
+  /** The format read ("Collection v2.1", "OpenAPI 3.1.0"), "" when unknown. */
+  version: string;
+  /** How many servers an OpenAPI definition lists (0 otherwise). */
+  servers: number;
+  /** Environments created with the collection (one per server, when asked for). */
+  environments: string[];
   folders: number;
   requests: number;
   examples: number;
@@ -48,6 +60,10 @@ export function normalizeImportSummary(s: Raw<ImportSummary> | null | undefined)
   return {
     kind,
     name: s?.name ?? "",
+    source: s?.source === "openapi" ? "openapi" : "postman",
+    version: s?.version ?? "",
+    servers: s?.servers ?? 0,
+    environments: s?.environments ?? [],
     folders: s?.folders ?? 0,
     requests: s?.requests ?? 0,
     examples: s?.examples ?? 0,
@@ -100,6 +116,7 @@ export function describeImport(s: ImportSummary): string {
     if (s.secrets > 0) vars += ` (${s.secrets} secret)`;
     parts.push(vars);
   }
+  if (s.environments.length > 0) parts.push(count(s.environments.length, "environment", "environments"));
   return parts.join(", ");
 }
 

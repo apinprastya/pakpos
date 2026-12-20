@@ -1,0 +1,220 @@
+openapi: 3.0.3
+info:
+  title: Shop API
+  version: "2.1"
+servers:
+  - url: https://{region}.shop.example.com/api/{version}
+    description: Production
+    variables:
+      region:
+        default: eu
+        enum: [eu, us]
+      version:
+        default: v2
+  - url: https://staging.shop.example.com/api/v2
+    description: Staging
+tags:
+  - name: orders
+    description: Orders
+  - name: products
+security:
+  - bearerAuth: []
+paths:
+  /orders:
+    get:
+      tags: [orders]
+      operationId: listOrders
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - name: filter
+          in: query
+          style: deepObject
+          explode: true
+          schema:
+            type: object
+          example: {status: open, customer: c1}
+        - name: ids
+          in: query
+          explode: false
+          schema:
+            type: array
+            items: {type: integer}
+          example: [1, 2, 3]
+        - name: session
+          in: cookie
+          required: true
+          schema: {type: string}
+          example: s3cr3t
+      responses:
+        '200':
+          description: The orders
+          headers:
+            X-Total:
+              schema: {type: integer, example: 42}
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/Order'}
+              examples:
+                empty:
+                  summary: No orders
+                  value: []
+                one:
+                  $ref: '#/components/examples/OneOrder'
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      tags: [orders, products]
+      summary: Create an order
+      requestBody:
+        required: true
+        content:
+          application/vnd.shop+json:
+            schema: {$ref: '#/components/schemas/NewOrder'}
+          application/xml:
+            schema: {$ref: '#/components/schemas/NewOrder'}
+      callbacks:
+        orderShipped:
+          '{$request.body#/callbackUrl}':
+            post:
+              responses:
+                '200': {description: ok}
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Order'}
+  /orders/{orderId}:
+    parameters:
+      - name: orderId
+        in: path
+        required: true
+        schema: {type: string, format: uuid}
+    get:
+      tags: [orders]
+      summary: Get an order
+      security: []
+      responses:
+        '200':
+          description: The order
+          content:
+            application/xml:
+              schema: {$ref: '#/components/schemas/Order'}
+        '404':
+          $ref: 'common.yaml#/components/responses/NotFound'
+    delete:
+      tags: [orders]
+      summary: Cancel an order
+      security:
+        - apiKey: []
+      parameters:
+        - name: X-Reason
+          in: header
+          required: true
+          schema: {type: string, enum: [customer, fraud]}
+        - name: Accept
+          in: header
+          schema: {type: string}
+      responses:
+        '204': {description: Cancelled}
+  /products/{product.id}/images/{name}.png:
+    get:
+      tags: [products]
+      summary: Product image
+      servers:
+        - url: https://cdn.shop.example.com
+      responses:
+        '200':
+          description: The image
+          content:
+            image/png:
+              schema: {type: string, format: binary}
+  /products/{id}/image:
+    put:
+      tags: [products]
+      summary: Upload a product image
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: integer}, example: 7}
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                caption: {type: string, example: Front}
+                image: {type: string, format: binary}
+            encoding:
+              image: {contentType: image/png}
+      responses:
+        '200': {description: ok}
+  /health:
+    get:
+      summary: Health check
+      security: [{}]
+      responses:
+        '200':
+          description: OK
+          content:
+            text/plain:
+              schema: {type: string, example: ok}
+components:
+  securitySchemes:
+    bearerAuth: {type: http, scheme: bearer, bearerFormat: JWT}
+    apiKey: {type: apiKey, in: query, name: key}
+  parameters:
+    Page:
+      name: page
+      in: query
+      schema: {type: integer, minimum: 1}
+  examples:
+    OneOrder:
+      summary: One order
+      value: [{id: o1, total: 9.5}]
+  responses:
+    Error:
+      description: Unexpected error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message: {type: string}
+  schemas:
+    Money: &money
+      type: number
+      example: 9.99
+    Order:
+      allOf:
+        - $ref: '#/components/schemas/NewOrder'
+        - type: object
+          properties:
+            id: {type: string, format: uuid, readOnly: true}
+            total: *money
+            parent: {$ref: '#/components/schemas/Order'}
+    NewOrder:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              sku: {type: string}
+              quantity: {type: integer, minimum: 1}
+        note:
+          nullable: true
+          type: string
+        payment:
+          oneOf:
+            - {$ref: '#/components/schemas/Card'}
+            - type: object
+              properties:
+                iban: {type: string}
+        callbackUrl: {type: string, format: uri}
+        password: {type: string, writeOnly: true}
+    Card:
+      type: object
+      properties:
+        number: {type: string, example: "4242424242424242"}

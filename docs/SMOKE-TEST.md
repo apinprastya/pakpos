@@ -238,7 +238,7 @@ Run on each OS. Start on a machine (or in an `XDG_CONFIG_HOME`) without cloudfla
 
 Needs a Postman account with a collection that has folders, examples, scripts, collection variables and auth, plus an environment with a secret variable. Export the collection as Collection v2.1, the environment, and the globals.
 
-- [ ] The Collections header's **Import from Postman** button, the "No collections yet" state and the palette's "Import from Postman…" open the dialog; **Choose file…** opens the system file dialog.
+- [ ] The Collections header's **Import from Postman or OpenAPI** button, the "No collections yet" state and the palette's "Import from Postman…" open the dialog; **Choose file…** opens the system file dialog.
 - [ ] The collection's preview names it, counts requests, folders, examples and variables, and lists what won't work (e.g. a script with `pm.visualizer`, `{{$randomEmail}}`); **Import** adds the collection, reveals it in the sidebar, and the tree matches Postman's order.
 - [ ] Opening imported requests shows the same URL, params (disabled ones too), path variables, headers, body, auth (inherited where Postman inherited) and scripts; examples are listed and open; sending one with the imported environment selected works like in Postman.
 - [ ] The environment import opens its tab; the secret variable shows as set, and its value appears in no workspace file (`grep -r <value> <workspace>`). With "Keep credentials in the secret store" on, a `token` variable is secret too; off, the preview warns about it.
@@ -246,13 +246,24 @@ Needs a Postman account with a collection that has folders, examples, scripts, c
 - [ ] Globals import lists the keys it replaces and opens the Globals tab with the merged values.
 - [ ] A v1 collection, a data dump, a non-JSON file and a JSON file that isn't a Postman export each show a sentence saying what to do; nothing is added.
 
+## OpenAPI import
+
+Needs real definitions: the Swagger Petstore in Swagger 2.0 (JSON) and OpenAPI 3.0 (YAML), a 3.1 definition (e.g. a public API's published spec), and one with several servers and OAuth 2.0.
+
+- [ ] The palette's "Import OpenAPI or Swagger definition…" opens the import dialog; a `.yaml` and a `.json` definition both preview with "From Swagger 2.0" / "From OpenAPI 3.x" and the counts of requests, folders (one per tag) and examples.
+- [ ] Imported requests have `{{baseUrl}}` URLs with path params filled from examples, required query params enabled and optional ones disabled, a JSON body sample, and examples per response; the collection's `baseUrl` is the first server.
+- [ ] With several servers, "Create an environment per server" adds one environment per server; switching between them changes where requests go.
+- [ ] Bearer/API key/basic/OAuth 2.0 auth is set on the collection (or per request where the definition says so); the credential variables are empty secrets: setting one and sending works, and its value appears in no workspace file.
+- [ ] Warnings name what didn't import (relative server, callbacks, webhooks, references to other files, OpenID Connect).
+- [ ] A Swagger 1.2 file and a YAML file that isn't a definition each show a sentence saying what to do; nothing is added.
+
 ## Postman export
 
 - [ ] Collection menu (tree right-click, or the collection settings tab's More menu) → **Export to Postman…** suggests `<Name>.postman_collection.json`; the file imports into Postman (v2.1) with folders, requests, examples, scripts, auth and collection variables. Folders have no export entry.
 - [ ] A collection with collection/folder headers, a secret variable, a form-data file or a per-request timeout shows a warning toast listing what to check in Postman.
 - [ ] Environment row menu, the environment tab's More menu and the Globals tab's More menu export environment/globals files that Postman imports. Secret variables arrive with type secret and no value; no secret value appears anywhere in the file.
 - [ ] Cancelling the save dialog shows nothing; the palette's "Export collection/environment/globals to Postman…" use the active tab's target (or the selected environment).
-- [ ] An exported collection imports back into Pakpos (Import from Postman) as a working copy.
+- [ ] An exported collection imports back into Pakpos (Import from Postman or OpenAPI) as a working copy.
 
 ## In-app updates
 

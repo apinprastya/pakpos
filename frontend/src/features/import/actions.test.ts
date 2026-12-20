@@ -5,7 +5,7 @@ import { useEnvironmentsStore } from "@/stores/environments";
 import { useSecretsStore } from "@/stores/secrets";
 import { useTreeStore } from "@/stores/tree";
 import { useWorkspaceStore } from "@/stores/workspace";
-import { importPostmanFile } from "./actions";
+import { importFile } from "./actions";
 
 vi.mock("sonner", async (orig) => {
   const actual = await orig<typeof import("sonner")>();
@@ -14,25 +14,51 @@ vi.mock("sonner", async (orig) => {
 
 const preview = normalizeImportSummary({ kind: "collection", name: "Shop", requests: 2 });
 
-describe("importPostmanFile", () => {
+describe("importFile", () => {
   beforeEach(() => vi.mocked(toast.success).mockClear());
 
   it("imports a collection, refreshes the tree and reveals it", async () => {
-    vi.mocked(api.importPostman).mockResolvedValue(normalizeImportResult({ ...preview, id: "c1" }));
+    vi.mocked(api.importFile).mockResolvedValue(normalizeImportResult({ ...preview, id: "c1" }));
     const refresh = vi.spyOn(useWorkspaceStore.getState(), "refresh").mockResolvedValue();
     const reveal = vi.spyOn(useTreeStore.getState(), "revealInTree").mockReturnValue(true);
 
-    const res = await importPostmanFile("/x.json", { guessSecrets: true }, preview);
+    const res = await importFile("/x.json", { guessSecrets: true, serverEnvironments: false }, preview);
 
     expect(res?.id).toBe("c1");
-    expect(api.importPostman).toHaveBeenCalledWith("/x.json", { guessSecrets: true });
+    expect(api.importFile).toHaveBeenCalledWith("/x.json", { guessSecrets: true, serverEnvironments: false });
     expect(refresh).toHaveBeenCalled();
     expect(reveal).toHaveBeenCalledWith("c1", { show: true });
     expect(toast.success).toHaveBeenCalledWith('Imported "Shop"', { description: "2 requests" });
   });
 
+  it("loads the environments made with an OpenAPI collection", async () => {
+    vi.mocked(api.importFile).mockResolvedValue(
+      normalizeImportResult({
+        ...preview,
+        source: "openapi",
+        id: "c2",
+        environments: ["Shop · Prod", "Shop · Dev"],
+      }),
+    );
+    vi.spyOn(useWorkspaceStore.getState(), "refresh").mockResolvedValue();
+    vi.spyOn(useTreeStore.getState(), "revealInTree").mockReturnValue(true);
+    const envs = useEnvironmentsStore.getState();
+    const load = vi.spyOn(envs, "load").mockResolvedValue();
+    const touch = vi.spyOn(envs, "touch").mockImplementation(() => {});
+    const open = vi.spyOn(envs, "open");
+
+    await importFile("/x.yaml", { guessSecrets: true, serverEnvironments: true }, preview);
+
+    expect(load).toHaveBeenCalled();
+    expect(touch).toHaveBeenCalled();
+    expect(open).not.toHaveBeenCalled();
+    expect(toast.success).toHaveBeenCalledWith('Imported "Shop"', {
+      description: "2 requests, 2 environments",
+    });
+  });
+
   it("opens an imported environment", async () => {
-    vi.mocked(api.importPostman).mockResolvedValue(
+    vi.mocked(api.importFile).mockResolvedValue(
       normalizeImportResult({ kind: "environment", name: "Dev", id: "e1", variables: 2 }),
     );
     const envs = useEnvironmentsStore.getState();
@@ -40,9 +66,9 @@ describe("importPostmanFile", () => {
     const touch = vi.spyOn(envs, "touch").mockImplementation(() => {});
     const open = vi.spyOn(envs, "open").mockImplementation(() => {});
 
-    await importPostmanFile(
+    await importFile(
       "/e.json",
-      { guessSecrets: false },
+      { guessSecrets: false, serverEnvironments: false },
       normalizeImportSummary({ kind: "environment" }),
     );
 
@@ -52,14 +78,16 @@ describe("importPostmanFile", () => {
   });
 
   it("opens the globals after merging them", async () => {
-    vi.mocked(api.importPostman).mockResolvedValue(
-      normalizeImportResult({ kind: "globals", name: "Globals" }),
-    );
+    vi.mocked(api.importFile).mockResolvedValue(normalizeImportResult({ kind: "globals", name: "Globals" }));
     const envs = useEnvironmentsStore.getState();
     vi.spyOn(envs, "load").mockResolvedValue();
     const openGlobals = vi.spyOn(envs, "openGlobals").mockImplementation(() => {});
 
-    await importPostmanFile("/g.json", { guessSecrets: false }, normalizeImportSummary({ kind: "globals" }));
+    await importFile(
+      "/g.json",
+      { guessSecrets: false, serverEnvironments: false },
+      normalizeImportSummary({ kind: "globals" }),
+    );
 
     expect(openGlobals).toHaveBeenCalled();
   });
@@ -68,19 +96,25 @@ describe("importPostmanFile", () => {
     const ensure = vi.spyOn(useSecretsStore.getState(), "ensureReady").mockResolvedValue(false);
     const withSecrets = { ...preview, secretValues: true };
 
-    expect(await importPostmanFile("/x.json", { guessSecrets: true }, withSecrets)).toBeNull();
+    expect(
+      await importFile("/x.json", { guessSecrets: true, serverEnvironments: false }, withSecrets),
+    ).toBeNull();
     expect(ensure).toHaveBeenCalled();
-    expect(api.importPostman).not.toHaveBeenCalled();
+    expect(api.importFile).not.toHaveBeenCalled();
 
     ensure.mockResolvedValue(true);
-    vi.mocked(api.importPostman).mockResolvedValue(normalizeImportResult({ ...preview, id: "c2" }));
+    vi.mocked(api.importFile).mockResolvedValue(normalizeImportResult({ ...preview, id: "c2" }));
     vi.spyOn(useWorkspaceStore.getState(), "refresh").mockResolvedValue();
-    expect((await importPostmanFile("/x.json", { guessSecrets: true }, withSecrets))?.id).toBe("c2");
+    expect(
+      (await importFile("/x.json", { guessSecrets: true, serverEnvironments: false }, withSecrets))?.id,
+    ).toBe("c2");
   });
 
   it("rejects with Go's message", async () => {
-    vi.mocked(api.importPostman).mockRejectedValue(new Error("The secret store is locked."));
-    await expect(importPostmanFile("/x.json", { guessSecrets: true }, preview)).rejects.toThrow("locked");
+    vi.mocked(api.importFile).mockRejectedValue(new Error("The secret store is locked."));
+    await expect(
+      importFile("/x.json", { guessSecrets: true, serverEnvironments: false }, preview),
+    ).rejects.toThrow("locked");
     expect(toast.success).not.toHaveBeenCalled();
   });
 });

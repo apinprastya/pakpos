@@ -68,11 +68,27 @@ type Warning struct {
 	Message string `json:"message"`
 }
 
+// Sources a File is read from.
+const (
+	SourcePostman = "postman"
+	SourceOpenAPI = "openapi"
+)
+
 // File is a converted export: a collection, or the variables of an
-// environment or of the globals.
+// environment or of the globals. It is what the importer writes, whatever
+// the file was read from (Postman here, OpenAPI in package openapi).
 type File struct {
 	Kind Kind
 	Name string
+	// Source is SourcePostman or SourceOpenAPI; Version describes the
+	// format read ("Collection v2.1", "OpenAPI 3.1.0"), "" when unknown.
+	Source  string
+	Version string
+	// Servers counts the servers an OpenAPI definition lists (0 otherwise).
+	Servers int
+	// Environments are created next to the collection (one per OpenAPI
+	// server, when asked for).
+	Environments []Environment
 	// Collection is set for KindCollection.
 	Collection *Collection
 	// Variables of an environment or the globals. A secret keeps its value
@@ -80,6 +96,12 @@ type File struct {
 	Variables []model.Variable
 	// Warnings is never nil.
 	Warnings []Warning
+}
+
+// Environment is an environment created with an imported collection.
+type Environment struct {
+	Name      string
+	Variables []model.Variable
 }
 
 // Collection is a converted collection. Secret variables keep their values
@@ -167,6 +189,12 @@ func Parse(data []byte, opts Options) (File, error) {
 		if err := json.Unmarshal(data, &col); err != nil {
 			return File{}, fmt.Errorf("%w: %v", ErrNotPostman, err)
 		}
+		switch {
+		case strings.Contains(schema, "v2.1"):
+			c.version = "Collection v2.1"
+		case strings.Contains(schema, "v2.0"):
+			c.version = "Collection v2.0"
+		}
 		return c.collection(col), nil
 	case p.Requests != nil && p.Order != nil:
 		return File{}, ErrV1Collection
@@ -184,6 +212,7 @@ func Parse(data []byte, opts Options) (File, error) {
 
 type converter struct {
 	opts     Options
+	version  string
 	warnings []Warning
 	// dynamic collects unsupported {{$name}} references, in first-seen order.
 	dynamic     []string
@@ -215,7 +244,7 @@ func (c *converter) variableFile(vf pmVariableFile) File {
 	vs := c.variables(vf.Values, true)
 	c.checkDynamic("", vs)
 	c.finish()
-	return File{Kind: kind, Name: name, Variables: vs, Warnings: c.warnings}
+	return File{Kind: kind, Name: name, Source: SourcePostman, Variables: vs, Warnings: c.warnings}
 }
 
 func (c *converter) collection(pc pmCollection) File {
@@ -234,7 +263,7 @@ func (c *converter) collection(pc pmCollection) File {
 	c.checkDynamic("", col.Variables)
 	col.Items = c.items("", pc.Item)
 	c.finish()
-	return File{Kind: KindCollection, Name: name, Collection: col, Warnings: c.warnings}
+	return File{Kind: KindCollection, Name: name, Source: SourcePostman, Version: c.version, Collection: col, Warnings: c.warnings}
 }
 
 // finish adds the warnings collected over the whole file.

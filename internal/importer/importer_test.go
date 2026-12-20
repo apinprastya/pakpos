@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"pakpos/internal/core/model"
+	"pakpos/internal/core/openapi"
 	"pakpos/internal/core/postman"
 	"pakpos/internal/pipeline"
 	"pakpos/internal/secrets"
@@ -259,5 +260,69 @@ func TestWriteErrors(t *testing.T) {
 	s := Summarize(postman.File{Kind: postman.KindEnvironment}, nil)
 	if s.Warnings == nil || s.Replaced == nil {
 		t.Errorf("nil slices: %+v", s)
+	}
+}
+
+func openAPIFile(t *testing.T, name string, opts openapi.Options) postman.File {
+	t.Helper()
+	b, err := os.ReadFile(filepath.Join("..", "core", "openapi", "testdata", name))
+	if err != nil {
+		t.Fatal(err)
+	}
+	f, err := openapi.Parse(b, opts)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return f
+}
+
+func TestWriteOpenAPIWithEnvironments(t *testing.T) {
+	ws, _, sess := setup(t)
+	f := openAPIFile(t, "shop-3.0.yaml", openapi.Options{ServerEnvironments: true})
+	res, err := Write(sess, f)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.Source != postman.SourceOpenAPI || res.Version != "OpenAPI 3.0.3" || res.Servers != 2 {
+		t.Errorf("summary = %+v", res.Summary)
+	}
+	if len(res.Environments) != 2 || res.Environments[1] != "Shop API (v2.1) · Staging" {
+		t.Errorf("environments = %v", res.Environments)
+	}
+	envs := ws.ListEnvironments()
+	if len(envs) != 2 {
+		t.Fatalf("environments on disk = %d", len(envs))
+	}
+	got, err := ws.GetEnvironment(envs[1].ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.Variables[0].Key != "baseUrl" || got.Variables[0].Value != "https://staging.shop.example.com/api/v2" {
+		t.Errorf("staging variables = %+v", got.Variables)
+	}
+	if res.Requests != 7 || res.Folders != 2 {
+		t.Errorf("requests = %d folders = %d", res.Requests, res.Folders)
+	}
+}
+
+func TestWriteOpenAPIEnvironmentFailureRollsBack(t *testing.T) {
+	ws, sec, sess := setup(t)
+	f := postman.File{
+		Kind: postman.KindCollection, Name: "API", Source: postman.SourceOpenAPI,
+		Collection: &postman.Collection{Auth: model.Auth{Type: model.AuthNone}},
+		Environments: []postman.Environment{
+			{Name: "One", Variables: []model.Variable{{Key: "baseUrl", Value: "https://a", Enabled: true}}},
+			{Name: "Two", Variables: []model.Variable{{Key: "token", Value: "t", Enabled: true, Secret: true}}},
+		},
+	}
+	sec.SetErr = secrets.ErrLocked
+	if _, err := Write(sess, f); !errors.Is(err, secrets.ErrLocked) {
+		t.Fatalf("err = %v", err)
+	}
+	if n := len(ws.Tree().Collections); n != 0 {
+		t.Errorf("collections left = %d", n)
+	}
+	if n := len(ws.ListEnvironments()); n != 0 {
+		t.Errorf("environments left = %d", n)
 	}
 }
